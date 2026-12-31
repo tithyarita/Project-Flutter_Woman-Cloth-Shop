@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class PriceFilter {
@@ -48,9 +49,9 @@ class FilterBottomSheet extends StatefulWidget {
 class _FilterBottomSheetState extends State<FilterBottomSheet> {
   late RangeValues _priceRange;
 
-  static const Color accent = Color(0xFFC5A081);
-  static const Color softBg = Color(0xFFFFF8F0);
-  static const Color darkText = Color(0xFF2D2926);
+  static const Color accent = AppColors.accent;
+  static const Color softBg = AppColors.surfaceMuted;
+  static const Color darkText = AppColors.text;
 
   @override
   void initState() {
@@ -66,7 +67,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
       height: 260,
       decoration: BoxDecoration(
         color: softBg,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(AppRadius.large)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.06),
@@ -97,15 +98,15 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                   padding: const EdgeInsets.all(5),
                   decoration: BoxDecoration(
                     color: accent.withOpacity(0.15),
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(AppRadius.small),
                   ),
                   child: Icon(Icons.tune, size: 14, color: accent),
                 ),
                 const SizedBox(width: 8),
                 Text(
                   "Filter by Price",
-                  style: GoogleFonts.comfortaa(
-                    fontSize: 15,
+                  style: GoogleFonts.inter(
+                    fontSize: AppText.title,
                     fontWeight: FontWeight.bold,
                     color: darkText,
                   ),
@@ -117,9 +118,9 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                     padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
                       color: Colors.black.withOpacity(0.04),
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: BorderRadius.circular(AppRadius.small),
                     ),
-                    child: const Icon(Icons.close, size: 16, color: Colors.black45),
+                    child: const Icon(Icons.close, size: 16, color: AppColors.textMuted),
                   ),
                 ),
               ],
@@ -191,7 +192,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                     backgroundColor: accent,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(AppRadius.medium),
                     ),
                     elevation: 0,
                     padding: EdgeInsets.zero,
@@ -199,8 +200,8 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                   ),
                   child: Text(
                     "Done",
-                    style: GoogleFonts.comfortaa(
-                      fontSize: 12,
+                    style: GoogleFonts.inter(
+                      fontSize: AppText.body,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -218,13 +219,13 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(AppRadius.small),
         border: Border.all(color: accent.withOpacity(0.15)),
       ),
       child: Text(
         text,
-        style: GoogleFonts.comfortaa(
-          fontSize: 13,
+        style: GoogleFonts.inter(
+          fontSize: AppText.body,
           fontWeight: FontWeight.w700,
           color: accent,
         ),
@@ -240,7 +241,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(
           color: isSelected ? accent : Colors.white,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(AppRadius.small),
           border: Border.all(
             color: isSelected ? accent : accent.withOpacity(0.2),
           ),
@@ -250,8 +251,8 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
         ),
         child: Text(
           label,
-          style: GoogleFonts.comfortaa(
-            fontSize: 10,
+          style: GoogleFonts.inter(
+            fontSize: AppText.caption,
             fontWeight: FontWeight.w600,
             color: isSelected ? Colors.white : accent,
           ),

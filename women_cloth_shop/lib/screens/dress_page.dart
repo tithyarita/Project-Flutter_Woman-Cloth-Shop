@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../models/product.dart';
-import '../components/product_card.dart';
+import '../components/product_grid.dart';
 import '../components/navigation_bar_widget.dart';
 import '../components/search_bar_widget.dart';
 import '../components/category_list_widget.dart';
@@ -26,16 +26,16 @@ class _DressPageState extends State<DressPage> {
     setState(() => _isMenuOpen = false);
   }
 
-  static const Color backgroundColor = Color(0xFFF9F7F2);
-  static const Color accent = Color(0xFFC5A081);
-  static const Color darkText = Color(0xFF2D2926);
+  static const Color backgroundColor = AppColors.background;
+  static const Color accent = AppColors.accent;
+  static const Color darkText = AppColors.text;
 
   List<Product> get allDresses => const [
     Product(
       id: "product_dress_001",
       name: "Summer Floral Dress",
       price: "\$79",
-      image: "../../assets/images/dress1.jpg",
+      image: "assets/images/dress1.jpg",
       rating: 4.7,
       reviewCount: 156,
     ),
@@ -43,7 +43,7 @@ class _DressPageState extends State<DressPage> {
       id: "product_dress_002",
       name: "Elegant Evening Dress",
       price: "\$99",
-      image: "assets/images/dress2.png",
+      image: "assets/images/dress2.webp",
       rating: 4.6,
       reviewCount: 134,
     ),
@@ -51,7 +51,7 @@ class _DressPageState extends State<DressPage> {
       id: "product_dress_003",
       name: "Casual Day Dress",
       price: "\$59",
-      image: "assets/images/dress3.png",
+      image: "assets/images/dress3.webp",
       rating: 4.4,
       reviewCount: 98,
     ),
@@ -59,7 +59,7 @@ class _DressPageState extends State<DressPage> {
       id: "product_dress_004",
       name: "Elegant Blue Evening Dress",
       price: "\$59",
-      image: "../../assets/images/dress4.jpg",
+      image: "assets/images/dress4.jpg",
       rating: 4.4,
       reviewCount: 98,
     ),
@@ -67,7 +67,7 @@ class _DressPageState extends State<DressPage> {
       id: "product_dress_005",
       name: "Casual Yellow Day Dress",
       price: "\$59",
-      image: "../../assets/images/dress7.jpg",
+      image: "assets/images/dress7.jpg",
       rating: 4.4,
       reviewCount: 98,
     ),
@@ -75,7 +75,7 @@ class _DressPageState extends State<DressPage> {
       id: "product_dress_006",
       name: "Girly Pink Day Dress",
       price: "\$59",
-      image: "../../assets/images/dress8.jpg",
+      image: "assets/images/dress8.jpg",
       rating: 4.4,
       reviewCount: 98,
     ),
@@ -98,7 +98,12 @@ class _DressPageState extends State<DressPage> {
         children: [
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              padding: EdgeInsets.fromLTRB(
+                pagePadding(context),
+                10,
+                pagePadding(context),
+                0,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -118,7 +123,7 @@ class _DressPageState extends State<DressPage> {
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
                           color: accent,
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(AppRadius.small),
                         ),
                         child: const DressIcon(
                           color: Colors.white,
@@ -132,16 +137,16 @@ class _DressPageState extends State<DressPage> {
                           Text(
                             "Dresses",
                             style: GoogleFonts.comfortaa(
-                              fontSize: 22,
+                              fontSize: AppText.heading,
                               fontWeight: FontWeight.bold,
                               color: darkText,
                             ),
                           ),
                           Text(
                             "${dresses.length} items",
-                            style: GoogleFonts.comfortaa(
-                              fontSize: 11,
-                              color: Colors.black45,
+                            style: GoogleFonts.inter(
+                              fontSize: AppText.caption,
+                              color: AppColors.textMuted,
                             ),
                           ),
                         ],
@@ -161,7 +166,7 @@ class _DressPageState extends State<DressPage> {
                           ),
                           decoration: BoxDecoration(
                             color: _priceFilter.isActive ? accent : Colors.white,
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(AppRadius.medium),
                             border: Border.all(
                               color: _priceFilter.isActive
                                   ? accent
@@ -178,8 +183,8 @@ class _DressPageState extends State<DressPage> {
                               const SizedBox(width: 6),
                               Text(
                                 _priceFilter.isActive ? "Filtered" : "Filter",
-                                style: GoogleFonts.comfortaa(
-                                  fontSize: 12,
+                                style: GoogleFonts.inter(
+                                  fontSize: AppText.body,
                                   fontWeight: FontWeight.w600,
                                   color: _priceFilter.isActive ? Colors.white : darkText,
                                 ),
@@ -199,22 +204,13 @@ class _DressPageState extends State<DressPage> {
                         ? Center(
                             child: Text(
                               "No products in this price range",
-                              style: GoogleFonts.comfortaa(
-                                fontSize: 14,
-                                color: Colors.black45,
+                              style: GoogleFonts.inter(
+                                fontSize: AppText.body,
+                                color: AppColors.textMuted,
                               ),
                             ),
                           )
-                        : MasonryGridView.count(
-                            crossAxisCount: 2,
-                            physics: const BouncingScrollPhysics(),
-                            mainAxisSpacing: 14,
-                            crossAxisSpacing: 14,
-                            itemCount: dresses.length,
-                            itemBuilder: (_, index) {
-                              return ProductCardWidget(product: dresses[index]);
-                            },
-                          ),
+                        : ProductGrid(products: dresses),
                   ),
                 ],
               ),

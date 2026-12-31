@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import '../models/cart_store.dart';
 
 class FloatingCartButton extends StatelessWidget {
@@ -14,7 +15,7 @@ class FloatingCartButton extends StatelessWidget {
       onPressed: () => Navigator.pushNamed(context, '/cart'),
       icon: const Icon(Icons.shopping_bag_outlined),
       label: Text('View bag (${cart.length})'),
-      backgroundColor: Colors.brown,
+      backgroundColor: AppColors.accent,
       foregroundColor: Colors.white,
     );
   }

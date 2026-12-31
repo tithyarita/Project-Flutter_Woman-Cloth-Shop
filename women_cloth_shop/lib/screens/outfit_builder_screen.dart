@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'lookbook_screen.dart';
 import '../components/navigation_bar_widget.dart';
@@ -84,7 +85,7 @@ class _OutfitBuilderPageState extends State<OutfitBuilderPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F7F2),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -109,8 +110,8 @@ class _OutfitBuilderPageState extends State<OutfitBuilderPage> {
               child: Container(
                 height: 45,
                 decoration: BoxDecoration(
-                  color: Colors.grey.shade200,
-                  borderRadius: BorderRadius.circular(25),
+                  color: AppColors.surfaceMuted,
+                  borderRadius: BorderRadius.circular(AppRadius.large),
                 ),
                 child: Row(
                   children: [
@@ -128,19 +129,19 @@ class _OutfitBuilderPageState extends State<OutfitBuilderPage> {
                         child: Container(
                           decoration: BoxDecoration(
                             color: selectedTab == 0
-                                ? const Color(0xFF5D4E37)
+                                ? AppColors.accent
                                 : Colors.transparent,
-                            borderRadius: BorderRadius.circular(25),
+                            borderRadius: BorderRadius.circular(AppRadius.large),
                           ),
                           child: Center(
                             child: Text(
                               "Pre-Styled",
-                              style: GoogleFonts.comfortaa(
-                                fontSize: 12,
+                              style: GoogleFonts.inter(
+                                fontSize: AppText.body,
                                 fontWeight: FontWeight.w600,
                                 color: selectedTab == 0
                                     ? Colors.white
-                                    : const Color(0xFF2D2926),
+                                    : AppColors.text,
                               ),
                             ),
                           ),
@@ -151,19 +152,19 @@ class _OutfitBuilderPageState extends State<OutfitBuilderPage> {
                       child: Container(
                         decoration: BoxDecoration(
                           color: selectedTab == 1
-                              ? const Color(0xFF5D4E37)
+                              ? AppColors.accent
                               : Colors.transparent,
-                          borderRadius: BorderRadius.circular(25),
+                          borderRadius: BorderRadius.circular(AppRadius.large),
                         ),
                         child: Center(
                           child: Text(
                             "Build Outfit",
-                            style: GoogleFonts.comfortaa(
-                              fontSize: 12,
+                            style: GoogleFonts.inter(
+                              fontSize: AppText.body,
                               fontWeight: FontWeight.w600,
                               color: selectedTab == 1
                                   ? Colors.white
-                                  : const Color(0xFF2D2926),
+                                  : AppColors.text,
                             ),
                           ),
                         ),
@@ -187,15 +188,15 @@ class _OutfitBuilderPageState extends State<OutfitBuilderPage> {
                       margin: const EdgeInsets.all(16),
                       height: 200,
                       decoration: BoxDecoration(
-                        color: Colors.grey.shade200,
-                        borderRadius: BorderRadius.circular(20),
+                        color: AppColors.surfaceMuted,
+                        borderRadius: BorderRadius.circular(AppRadius.large),
                       ),
                       child: selectedItems.isEmpty
                           ? Center(
                               child: Text(
                                 "Tap clothes to add",
-                                style: GoogleFonts.comfortaa(
-                                  color: const Color(0xFF6E655B),
+                                style: GoogleFonts.inter(
+                                  color: AppColors.textMuted,
                                 ),
                               ),
                             )
@@ -210,8 +211,8 @@ class _OutfitBuilderPageState extends State<OutfitBuilderPage> {
                                       width: 100,
                                       height: 120,
                                       decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(12),
-                                        border: Border.all(color: Colors.grey),
+                                        borderRadius: BorderRadius.circular(AppRadius.medium),
+                                        border: Border.all(color: AppColors.textMuted),
                                       ),
                                       child: Image.asset(
                                         item["image"]!,
@@ -226,7 +227,7 @@ class _OutfitBuilderPageState extends State<OutfitBuilderPage> {
                                             removeItem(item["image"]!),
                                         child: const Icon(
                                           Icons.close,
-                                          color: Colors.red,
+                                          color: AppColors.error,
                                           size: 20,
                                         ),
                                       ),
@@ -243,7 +244,7 @@ class _OutfitBuilderPageState extends State<OutfitBuilderPage> {
                       children: [
                         ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.grey.shade400,
+                            backgroundColor: AppColors.textMuted,
                             foregroundColor: Colors.black,
                           ),
                           onPressed: () {
@@ -253,20 +254,20 @@ class _OutfitBuilderPageState extends State<OutfitBuilderPage> {
                           },
                           child: Text(
                             "Cancel",
-                            style: GoogleFonts.comfortaa(fontSize: 13),
+                            style: GoogleFonts.inter(fontSize: AppText.body),
                           ),
                         ),
                         const SizedBox(width: 16),
                         ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF5D4E37),
+                            backgroundColor: AppColors.accent,
                             foregroundColor: Colors.white,
                           ),
                           onPressed: saveOutfit,
                           child: Text(
                             "Save Outfit",
-                            style: GoogleFonts.comfortaa(
-                              fontSize: 13,
+                            style: GoogleFonts.inter(
+                              fontSize: AppText.body,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -292,7 +293,7 @@ class _OutfitBuilderPageState extends State<OutfitBuilderPage> {
                               margin: const EdgeInsets.all(10),
                               decoration: BoxDecoration(
                                 color: Colors.white,
-                                borderRadius: BorderRadius.circular(18),
+                                borderRadius: BorderRadius.circular(AppRadius.medium),
                                 boxShadow: [
                                   BoxShadow(
                                     color: Colors.black.withOpacity(0.08),
@@ -317,18 +318,18 @@ class _OutfitBuilderPageState extends State<OutfitBuilderPage> {
                                       vertical: 8,
                                     ),
                                     decoration: const BoxDecoration(
-                                      color: Color(0xFF5D4E37),
+                                      color: AppColors.accent,
                                       borderRadius: BorderRadius.vertical(
-                                        bottom: Radius.circular(18),
+                                        bottom: Radius.circular(AppRadius.medium),
                                       ),
                                     ),
                                     child: Text(
                                       item["name"]!,
                                       textAlign: TextAlign.center,
-                                      style: GoogleFonts.comfortaa(
+                                      style: GoogleFonts.inter(
                                         color: Colors.white,
                                         fontWeight: FontWeight.w600,
-                                        fontSize: 12,
+                                        fontSize: AppText.body,
                                       ),
                                     ),
                                   ),
@@ -366,7 +367,7 @@ class OutfitPreviewPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F7F2),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -386,9 +387,9 @@ class OutfitPreviewPage extends StatelessWidget {
               Text(
                 "Outfit Preview",
                 style: GoogleFonts.cormorantGaramond(
-                  fontSize: 32,
+                  fontSize: AppText.display,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF2D2926),
+                  color: AppColors.text,
                   height: 1.1,
                 ),
               ),
@@ -399,8 +400,8 @@ class OutfitPreviewPage extends StatelessWidget {
                     width: 320,
                     height: 450,
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: Colors.grey),
+                      borderRadius: BorderRadius.circular(AppRadius.large),
+                      border: Border.all(color: AppColors.textMuted),
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withOpacity(0.08),
@@ -411,7 +412,7 @@ class OutfitPreviewPage extends StatelessWidget {
                     ),
                     child: selectedItems.isNotEmpty
                         ? ClipRRect(
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: BorderRadius.circular(AppRadius.large),
                             child: Image.asset(
                               selectedItems.first["image"]!,
                               fit: BoxFit.contain,
@@ -420,9 +421,9 @@ class OutfitPreviewPage extends StatelessWidget {
                         : Center(
                             child: Text(
                               "No outfit selected",
-                              style: GoogleFonts.comfortaa(
-                                color: Colors.black54,
-                                fontSize: 16,
+                              style: GoogleFonts.inter(
+                                color: AppColors.textMuted,
+                                fontSize: AppText.title,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class FilterResultPage extends StatelessWidget {
@@ -17,9 +18,9 @@ class FilterResultPage extends StatelessWidget {
     required this.maxPrice,
   });
 
-  static const Color background = Color(0xFFF9F7F2);
-  static const Color darkText = Color(0xFF2D2926);
-  static const Color accent = Color(0xFFC5A081);
+  static const Color background = AppColors.background;
+  static const Color darkText = AppColors.text;
+  static const Color accent = AppColors.accent;
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +46,7 @@ class FilterResultPage extends StatelessWidget {
         iconTheme: const IconThemeData(color: darkText),
         title: Text(
           "Filter Results",
-          style: GoogleFonts.comfortaa(
+          style: GoogleFonts.inter(
             color: darkText,
             fontWeight: FontWeight.bold,
           ),
@@ -57,7 +58,7 @@ class FilterResultPage extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             child: Text(
               "Category: $category | Size: $size | Color: $color",
-              style: GoogleFonts.comfortaa(
+              style: GoogleFonts.inter(
                 fontWeight: FontWeight.w600,
                 color: darkText,
               ),
@@ -68,7 +69,7 @@ class FilterResultPage extends StatelessWidget {
                 ? Center(
                     child: Text(
                       "No products found",
-                      style: GoogleFonts.comfortaa(color: Colors.grey),
+                      style: GoogleFonts.inter(color: AppColors.textMuted),
                     ),
                   )
                 : ListView.builder(
@@ -83,7 +84,7 @@ class FilterResultPage extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(AppRadius.medium),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withOpacity(0.05),
@@ -96,17 +97,17 @@ class FilterResultPage extends StatelessWidget {
                           leading: const Icon(Icons.shopping_bag),
                           title: Text(
                             item["name"].toString(),
-                            style: GoogleFonts.comfortaa(
+                            style: GoogleFonts.inter(
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                           subtitle: Text(
                             item["category"].toString(),
-                            style: GoogleFonts.comfortaa(),
+                            style: GoogleFonts.inter(),
                           ),
                           trailing: Text(
                             "\$${item["price"]}",
-                            style: GoogleFonts.comfortaa(
+                            style: GoogleFonts.inter(
                               fontWeight: FontWeight.bold,
                               color: accent,
                             ),

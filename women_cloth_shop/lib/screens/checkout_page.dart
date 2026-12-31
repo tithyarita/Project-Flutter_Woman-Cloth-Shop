@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../services/messenger.dart';
 
 import '../components/glass_bottom_nav_widget.dart';
 import '../components/checkout/step_indicator.dart';
@@ -30,11 +32,16 @@ class _CheckoutPageState extends State<CheckoutPage> {
 
   final _scrollController = ScrollController();
 
+  bool _isPlacing = false;
+
+  /// Reused if saving is retried, so a retry can't create a second order.
+  final String _orderId = DateTime.now().millisecondsSinceEpoch.toString();
+
   String _selectedPayment = '';
   int _currentStep = 1;
 
-  static const Color accent = Color(0xFFC5A081);
-  static const Color darkText = Color(0xFF2D2926);
+  static const Color accent = AppColors.accent;
+  static const Color darkText = AppColors.text;
 
   @override
   void initState() {
@@ -67,22 +74,6 @@ class _CheckoutPageState extends State<CheckoutPage> {
     });
   }
 
-  double get subtotal {
-    double sum = 0;
-
-    for (final item in cart) {
-      final price =
-          double.tryParse(item.price.replaceAll(RegExp(r'[^0-9.]'), '')) ?? 0;
-
-      sum += price * item.quantity;
-    }
-
-    return sum;
-  }
-
-  double get tax => subtotal * 0.2;
-  double get total => subtotal + tax;
-
   @override
   void dispose() {
     _firstNameCtrl.dispose();
@@ -95,19 +86,33 @@ class _CheckoutPageState extends State<CheckoutPage> {
   }
 
   Future<void> _placeOrder() async {
-    if (!_formKey.currentState!.validate()) return;
+    if (_isPlacing || !_formKey.currentState!.validate()) return;
+    if (cart.isEmpty) {
+      showAppMessage('Your bag is empty.');
+      return;
+    }
 
     final order = Order(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      id: _orderId,
       items: List.from(cart),
-      totalPrice: total,
+      totalPrice: cartTotal,
       date: DateTime.now(),
       status: OrderStatus.processing,
     );
 
-    await saveOrder(order); // ✅ SAVE TO FIRESTORE + local history
+    setState(() => _isPlacing = true);
+    try {
+      await saveOrder(order).timeout(const Duration(seconds: 20));
+    } catch (e) {
+      debugPrint('Placing the order failed: $e');
+      showAppMessage(
+        "Couldn't confirm your order. Check your connection and try again.",
+      );
+      if (mounted) setState(() => _isPlacing = false);
+      return;
+    }
 
-    final orderTotal = total;
+    final orderTotal = order.totalPrice;
     clearCart(); // empty cart AFTER saving order
 
     if (!mounted) return;
@@ -124,17 +129,15 @@ class _CheckoutPageState extends State<CheckoutPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
 
       // APP BAR (MATCH HOMEPAGE STYLE)
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0.5,
         iconTheme: const IconThemeData(color: darkText),
         title: Text(
           'Checkout',
-          style: GoogleFonts.comfortaa(
-            fontSize: 18,
+          style: GoogleFonts.inter(
+            fontSize: AppText.title,
             fontWeight: FontWeight.w700,
             color: darkText,
           ),
@@ -191,28 +194,28 @@ class _CheckoutPageState extends State<CheckoutPage> {
               OrderReviewSection(cartItems: cart),
               const SizedBox(height: 20),
               PriceBreakdown(
-                subtotal: subtotal,
-                tax: tax,
-                total: total,
+                subtotal: cartSubtotal,
+                tax: cartTax,
+                total: cartTotal,
               ),
               const SizedBox(height: 24),
               SizedBox(
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton(
-                  onPressed: _placeOrder,
+                  onPressed: _isPlacing ? null : _placeOrder,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: accent,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(25),
+                      borderRadius: BorderRadius.circular(AppRadius.large),
                     ),
                   ),
                   child: Text(
                     'PLACE ORDER',
-                    style: GoogleFonts.comfortaa(
-                      fontSize: 13,
+                    style: GoogleFonts.inter(
+                      fontSize: AppText.body,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 1.2,
                     ),
@@ -224,9 +227,9 @@ class _CheckoutPageState extends State<CheckoutPage> {
                 child: Text(
                   'By placing your order, you agree to our\nTerms of Service and Privacy Policy.',
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.comfortaa(
-                    fontSize: 11,
-                    color: Colors.black54,
+                  style: GoogleFonts.inter(
+                    fontSize: AppText.caption,
+                    color: AppColors.textMuted,
                   ),
                 ),
               ),

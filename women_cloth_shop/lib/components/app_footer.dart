@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppFooter extends StatefulWidget {
@@ -34,8 +35,8 @@ class AppFooter extends StatefulWidget {
 }
 
 class _AppFooterState extends State<AppFooter> {
-  static const Color accent = Color(0xFFC5A081);
-  static const Color darkText = Color(0xFF2D2926);
+  static const Color accent = AppColors.accent;
+  static const Color darkText = AppColors.text;
 
   final List<_NavItem> _navItems = [
     _NavItem(
@@ -57,14 +58,14 @@ class _AppFooterState extends State<AppFooter> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(AppRadius.large),
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: Container(
             height: 68,
             decoration: BoxDecoration(
               color: Colors.white.withValues(alpha: 0.88),
-              borderRadius: BorderRadius.circular(28),
+              borderRadius: BorderRadius.circular(AppRadius.large),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.08),
@@ -99,7 +100,7 @@ class _AppFooterState extends State<AppFooter> {
                         color: isSelected
                             ? accent.withValues(alpha: 0.12)
                             : Colors.transparent,
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(AppRadius.large),
                       ),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -107,17 +108,17 @@ class _AppFooterState extends State<AppFooter> {
                           Icon(
                             isSelected ? item.activeIcon : item.icon,
                             size: isSelected ? 24 : 22,
-                            color: isSelected ? accent : Colors.grey[400],
+                            color: isSelected ? accent : AppColors.textMuted,
                           ),
                           const SizedBox(height: 3),
                           AnimatedDefaultTextStyle(
                             duration: const Duration(milliseconds: 250),
-                            style: GoogleFonts.comfortaa(
-                              fontSize: isSelected ? 11 : 10,
+                            style: GoogleFonts.inter(
+                              fontSize: isSelected ? AppText.caption : AppText.caption,
                               fontWeight: isSelected
                                   ? FontWeight.w700
                                   : FontWeight.w500,
-                              color: isSelected ? accent : Colors.grey[400],
+                              color: isSelected ? accent : AppColors.textMuted,
                             ),
                             child: Text(item.label),
                           ),

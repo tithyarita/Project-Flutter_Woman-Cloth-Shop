@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'outfit_builder_screen.dart';
 import '../components/navigation_bar_widget.dart';
@@ -24,7 +25,7 @@ class _LookbookPageState extends State<LookbookPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F7F2),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -49,8 +50,8 @@ class _LookbookPageState extends State<LookbookPage> {
               child: Container(
                 height: 45,
                 decoration: BoxDecoration(
-                  color: Colors.grey.shade200,
-                  borderRadius: BorderRadius.circular(25),
+                  color: AppColors.surfaceMuted,
+                  borderRadius: BorderRadius.circular(AppRadius.large),
                 ),
                 child: Row(
                   children: [
@@ -60,19 +61,19 @@ class _LookbookPageState extends State<LookbookPage> {
                         child: Container(
                           decoration: BoxDecoration(
                             color: selectedTab == 0
-                                ? const Color(0xFF5D4E37)
+                                ? AppColors.accent
                                 : Colors.transparent,
-                            borderRadius: BorderRadius.circular(25),
+                            borderRadius: BorderRadius.circular(AppRadius.large),
                           ),
                           child: Center(
                             child: Text(
                               "Pre-Styled",
-                              style: GoogleFonts.comfortaa(
-                                fontSize: 12,
+                              style: GoogleFonts.inter(
+                                fontSize: AppText.body,
                                 fontWeight: FontWeight.w600,
                                 color: selectedTab == 0
                                     ? Colors.white
-                                    : const Color(0xFF2D2926),
+                                    : AppColors.text,
                               ),
                             ),
                           ),
@@ -93,19 +94,19 @@ class _LookbookPageState extends State<LookbookPage> {
                         child: Container(
                           decoration: BoxDecoration(
                             color: selectedTab == 1
-                                ? const Color(0xFF5D4E37)
+                                ? AppColors.accent
                                 : Colors.transparent,
-                            borderRadius: BorderRadius.circular(25),
+                            borderRadius: BorderRadius.circular(AppRadius.large),
                           ),
                           child: Center(
                             child: Text(
                               "Build Outfit",
-                              style: GoogleFonts.comfortaa(
-                                fontSize: 12,
+                              style: GoogleFonts.inter(
+                                fontSize: AppText.body,
                                 fontWeight: FontWeight.w600,
                                 color: selectedTab == 1
                                     ? Colors.white
-                                    : const Color(0xFF2D2926),
+                                    : AppColors.text,
                               ),
                             ),
                           ),
@@ -134,14 +135,14 @@ class _LookbookPageState extends State<LookbookPage> {
                           child: Card(
                             elevation: 3,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(AppRadius.medium),
                             ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
                                 ClipRRect(
                                   borderRadius: const BorderRadius.vertical(
-                                    top: Radius.circular(14),
+                                    top: Radius.circular(AppRadius.medium),
                                   ),
                                   child: Image.asset(
                                     outfit["image"]!,
@@ -156,9 +157,9 @@ class _LookbookPageState extends State<LookbookPage> {
                                       Text(
                                         outfit["title"]!,
                                         style: GoogleFonts.cormorantGaramond(
-                                          fontSize: 24,
+                                          fontSize: AppText.heading,
                                           fontWeight: FontWeight.w700,
-                                          color: const Color(0xFF2D2926),
+                                          color: AppColors.text,
                                         ),
                                       ),
                                       const SizedBox(height: 12),
@@ -181,20 +182,20 @@ class _LookbookPageState extends State<LookbookPage> {
                                           },
                                           style: ElevatedButton.styleFrom(
                                             backgroundColor:
-                                                const Color(0xFF5D4E37),
+                                                AppColors.accent,
                                             foregroundColor: Colors.white,
                                             padding: const EdgeInsets.symmetric(
                                               vertical: 14,
                                             ),
                                             shape: RoundedRectangleBorder(
                                               borderRadius:
-                                                  BorderRadius.circular(10),
+                                                  BorderRadius.circular(AppRadius.small),
                                             ),
                                           ),
                                           child: Text(
                                             "BUILD THIS LOOK",
-                                            style: GoogleFonts.comfortaa(
-                                              fontSize: 13,
+                                            style: GoogleFonts.inter(
+                                              fontSize: AppText.body,
                                               fontWeight: FontWeight.w600,
                                             ),
                                           ),
@@ -224,8 +225,8 @@ class _LookbookPageState extends State<LookbookPage> {
                           child: Text(
                             "Build Outfit\n\nTap to start",
                             textAlign: TextAlign.center,
-                            style: GoogleFonts.comfortaa(
-                              color: const Color(0xFF6E655B),
+                            style: GoogleFonts.inter(
+                              color: AppColors.textMuted,
                             ),
                           ),
                         ),

@@ -3,7 +3,7 @@ import '../models/product.dart';
 class ProductGridData {
   static const List<Product> products = [
     Product(
-      id: 'product_001',
+      id: 'product_024',
       image: 'assets/images/fashion1.jpg',
       name: 'Summer Dress',
       price: '\$29.99',
@@ -11,7 +11,7 @@ class ProductGridData {
       reviewCount: 156,
     ),
     Product(
-      id: 'product_010',
+      id: 'product_025',
       image: 'assets/images/fashion2.jpg',
       name: 'Elegant Top',
       price: '\$39.99',
@@ -19,7 +19,7 @@ class ProductGridData {
       reviewCount: 203,
     ),
     Product(
-      id: 'product_011',
+      id: 'product_026',
       image: 'assets/images/fashion3.jpg',
       name: 'Casual Shirt',
       price: '\$25.00',

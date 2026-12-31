@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../components/app_image.dart';
 import '../components/navigation_bar_widget.dart';
 import '../components/glass_bottom_nav_widget.dart';
 
@@ -53,7 +55,7 @@ class _BookingPageState extends State<BookingPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F7F2),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -72,11 +74,12 @@ class _BookingPageState extends State<BookingPage> {
               const SizedBox(height: 20),
 
               ClipRRect(
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(AppRadius.large),
                 child: Stack(
                   children: [
-                    Image.asset(
-                      "assets/atelier_banner.png",
+                    AppImage(
+                      "assets/images/promotion5.jpg",
+                      decodeWidth: 900,
                       height: 280,
                       width: double.infinity,
                       fit: BoxFit.cover,
@@ -101,19 +104,19 @@ class _BookingPageState extends State<BookingPage> {
               Text(
                 "The Art of Bespoke Elegance",
                 style: GoogleFonts.cormorantGaramond(
-                  fontSize: 32,
+                  fontSize: AppText.display,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF2D2926),
+                  color: AppColors.text,
                   height: 1.1,
                 ),
               ),
               const SizedBox(height: 12),
               Text(
                 "Step into a world of unhurried precision. Our atelier sessions are designed for the woman who seeks intention in every silhouette.",
-                style: GoogleFonts.comfortaa(
-                  fontSize: 13,
+                style: GoogleFonts.inter(
+                  fontSize: AppText.body,
                   height: 1.7,
-                  color: const Color(0xFF6E655B),
+                  color: AppColors.textMuted,
                 ),
               ),
               const SizedBox(height: 24),
@@ -122,10 +125,10 @@ class _BookingPageState extends State<BookingPage> {
               const SizedBox(height: 26),
               Text(
                 "Curated Exclusivity",
-                style: GoogleFonts.comfortaa(
-                  fontSize: 16,
+                style: GoogleFonts.inter(
+                  fontSize: AppText.title,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF2D2926),
+                  color: AppColors.text,
                 ),
               ),
               const SizedBox(height: 14),
@@ -165,7 +168,6 @@ class _BookingPageState extends State<BookingPage> {
                       title: "Time slot",
                       value: selectedSlot ?? "Pick time",
                       icon: Icons.access_time,
-                      onTap: () {},
                     ),
                   ),
                 ],
@@ -179,18 +181,18 @@ class _BookingPageState extends State<BookingPage> {
                   return ChoiceChip(
                     label: Text(slot),
                     selected: isSelected,
-                    selectedColor: const Color(0xFF5D4E37),
+                    selectedColor: AppColors.accent,
                     backgroundColor: Colors.white,
                     labelStyle: TextStyle(
-                      color: isSelected ? Colors.white : const Color(0xFF4B453F),
+                      color: isSelected ? Colors.white : AppColors.text,
                       fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                     ),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(AppRadius.medium),
                       side: BorderSide(
                         color: isSelected
                             ? Colors.transparent
-                            : const Color(0xFFE2D8CC),
+                            : AppColors.border,
                       ),
                     ),
                     onSelected: (_) => setState(() => selectedSlot = slot),
@@ -201,7 +203,7 @@ class _BookingPageState extends State<BookingPage> {
               Container(
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: BorderRadius.circular(AppRadius.large),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.06),
@@ -216,10 +218,10 @@ class _BookingPageState extends State<BookingPage> {
                   children: [
                     Text(
                       "Appointment Summary",
-                      style: GoogleFonts.comfortaa(
-                        fontSize: 18,
+                      style: GoogleFonts.inter(
+                        fontSize: AppText.title,
                         fontWeight: FontWeight.w700,
-                        color: const Color(0xFF2D2926),
+                        color: AppColors.text,
                       ),
                     ),
                     const SizedBox(height: 18),
@@ -240,24 +242,24 @@ class _BookingPageState extends State<BookingPage> {
                     const SizedBox(height: 10),
                     _buildSummaryRow("Time", selectedSlot ?? "Not selected"),
                     const SizedBox(height: 20),
-                    const Divider(color: Color(0xFFE8E1D6)),
+                    const Divider(color: AppColors.border),
                     const SizedBox(height: 18),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
                           "Total",
-                          style: GoogleFonts.comfortaa(
-                            fontSize: 16,
-                            color: const Color(0xFF6E655B),
+                          style: GoogleFonts.inter(
+                            fontSize: AppText.title,
+                            color: AppColors.textMuted,
                           ),
                         ),
                         Text(
                           "\$250.00",
                           style: GoogleFonts.comfortaa(
-                            fontSize: 20,
+                            fontSize: AppText.heading,
                             fontWeight: FontWeight.w700,
-                            color: const Color(0xFF2D2926),
+                            color: AppColors.text,
                           ),
                         ),
                       ],
@@ -268,17 +270,17 @@ class _BookingPageState extends State<BookingPage> {
                       child: ElevatedButton(
                         onPressed: confirmBooking,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF5D4E37),
+                          backgroundColor: AppColors.accent,
                           foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(vertical: 16),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(18),
+                            borderRadius: BorderRadius.circular(AppRadius.medium),
                           ),
                         ),
                         child: Text(
                           "CONFIRM APPOINTMENT",
-                          style: GoogleFonts.comfortaa(
-                            fontSize: 16,
+                          style: GoogleFonts.inter(
+                            fontSize: AppText.title,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -301,7 +303,7 @@ class _BookingPageState extends State<BookingPage> {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(AppRadius.large),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.08),
@@ -322,18 +324,18 @@ class _BookingPageState extends State<BookingPage> {
                   children: [
                     Text(
                       "120 Minutes",
-                      style: GoogleFonts.comfortaa(
-                        fontSize: 16,
+                      style: GoogleFonts.inter(
+                        fontSize: AppText.title,
                         fontWeight: FontWeight.w700,
-                        color: const Color(0xFF2D2926),
+                        color: AppColors.text,
                       ),
                     ),
                     const SizedBox(height: 6),
                     Text(
                       "The Atelier Suite",
-                      style: GoogleFonts.comfortaa(
-                        fontSize: 14,
-                        color: const Color(0xFF6E655B),
+                      style: GoogleFonts.inter(
+                        fontSize: AppText.body,
+                        color: AppColors.textMuted,
                       ),
                     ),
                   ],
@@ -341,8 +343,8 @@ class _BookingPageState extends State<BookingPage> {
               ),
               Container(
                 decoration: BoxDecoration(
-                  color: const Color(0xFF5D4E37),
-                  borderRadius: BorderRadius.circular(16),
+                  color: AppColors.accent,
+                  borderRadius: BorderRadius.circular(AppRadius.medium),
                 ),
                 padding: const EdgeInsets.symmetric(
                   horizontal: 18,
@@ -350,20 +352,21 @@ class _BookingPageState extends State<BookingPage> {
                 ),
                 child: Text(
                   "From \$250",
-                  style: GoogleFonts.comfortaa(
+                  style: GoogleFonts.inter(
                     color: Colors.white,
                     fontWeight: FontWeight.w700,
-                    fontSize: 13,
+                    fontSize: AppText.body,
                   ),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 18),
-          Row(
+          Wrap(
+            spacing: 12,
+            runSpacing: 10,
             children: [
               _buildInfoBadge(Icons.event, "Private Suite"),
-              const SizedBox(width: 12),
               _buildInfoBadge(Icons.spa, "Tailoring"),
             ],
           ),
@@ -375,19 +378,20 @@ class _BookingPageState extends State<BookingPage> {
   Widget _buildInfoBadge(IconData icon, String label) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFFF5F1E8),
-        borderRadius: BorderRadius.circular(18),
+        color: AppColors.surfaceMuted,
+        borderRadius: BorderRadius.circular(AppRadius.medium),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       child: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 18, color: const Color(0xFF5D4E37)),
+          Icon(icon, size: 18, color: AppColors.accent),
           const SizedBox(width: 8),
           Text(
             label,
-            style: GoogleFonts.comfortaa(
-              color: const Color(0xFF5D4E37),
-              fontSize: 13,
+            style: GoogleFonts.inter(
+              color: AppColors.accent,
+              fontSize: AppText.body,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -407,7 +411,7 @@ class _BookingPageState extends State<BookingPage> {
             width: 8,
             height: 8,
             decoration: const BoxDecoration(
-              color: Color(0xFF5D4E37),
+              color: AppColors.accent,
               shape: BoxShape.circle,
             ),
           ),
@@ -418,19 +422,19 @@ class _BookingPageState extends State<BookingPage> {
               children: [
                 Text(
                   title,
-                  style: GoogleFonts.comfortaa(
-                    fontSize: 15,
+                  style: GoogleFonts.inter(
+                    fontSize: AppText.title,
                     fontWeight: FontWeight.w700,
-                    color: const Color(0xFF2D2926),
+                    color: AppColors.text,
                   ),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   subtitle,
-                  style: GoogleFonts.comfortaa(
-                    fontSize: 14,
+                  style: GoogleFonts.inter(
+                    fontSize: AppText.body,
                     height: 1.55,
-                    color: const Color(0xFF6E655B),
+                    color: AppColors.textMuted,
                   ),
                 ),
               ],
@@ -445,7 +449,7 @@ class _BookingPageState extends State<BookingPage> {
     required String title,
     required String value,
     required IconData icon,
-    required VoidCallback onTap,
+    VoidCallback? onTap,
   }) {
     return GestureDetector(
       onTap: onTap,
@@ -453,33 +457,33 @@ class _BookingPageState extends State<BookingPage> {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: const Color(0xFFE7DFD1)),
+          borderRadius: BorderRadius.circular(AppRadius.medium),
+          border: Border.all(color: AppColors.border),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
-                Icon(icon, color: const Color(0xFF5D4E37), size: 20),
+                Icon(icon, color: AppColors.accent, size: 20),
                 const SizedBox(width: 10),
-                Text(
+                Expanded(child: Text(
                   title,
-                  style: GoogleFonts.comfortaa(
-                    fontSize: 13,
-                    color: const Color(0xFF6E655B),
+                  style: GoogleFonts.inter(
+                    fontSize: AppText.body,
+                    color: AppColors.textMuted,
                     fontWeight: FontWeight.w600,
                   ),
-                ),
+                )),
               ],
             ),
             const SizedBox(height: 14),
             Text(
               value,
-              style: GoogleFonts.comfortaa(
-                fontSize: 16,
+              style: GoogleFonts.inter(
+                fontSize: AppText.title,
                 fontWeight: FontWeight.w700,
-                color: const Color(0xFF2D2926),
+                color: AppColors.text,
               ),
             ),
           ],
@@ -495,7 +499,7 @@ class _BookingPageState extends State<BookingPage> {
         Expanded(
           child: Text(
             label,
-            style: GoogleFonts.comfortaa(fontSize: 14, color: const Color(0xFF6E655B)),
+            style: GoogleFonts.inter(fontSize: AppText.body, color: AppColors.textMuted),
           ),
         ),
         const SizedBox(width: 8),
@@ -504,10 +508,10 @@ class _BookingPageState extends State<BookingPage> {
           child: Text(
             value,
             textAlign: TextAlign.right,
-            style: GoogleFonts.comfortaa(
-              fontSize: 14,
+            style: GoogleFonts.inter(
+              fontSize: AppText.body,
               fontWeight: FontWeight.w600,
-              color: const Color(0xFF2D2926),
+              color: AppColors.text,
             ),
           ),
         ),
@@ -532,7 +536,7 @@ class AppointmentSummaryPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F7F2),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -552,9 +556,9 @@ class AppointmentSummaryPage extends StatelessWidget {
               Text(
                 "Appointment Summary",
                 style: GoogleFonts.cormorantGaramond(
-                  fontSize: 32,
+                  fontSize: AppText.display,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFF2D2926),
+                  color: AppColors.text,
                   height: 1.1,
                 ),
               ),
@@ -574,25 +578,25 @@ class AppointmentSummaryPage extends StatelessWidget {
               const SizedBox(height: 10),
               _buildInfoRow("Time", slot),
               const SizedBox(height: 20),
-              const Divider(color: Color(0xFFE8E1D6)),
+              const Divider(color: AppColors.border),
               const SizedBox(height: 18),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
                     "TOTAL FEE",
-                    style: GoogleFonts.comfortaa(
-                      fontSize: 16,
+                    style: GoogleFonts.inter(
+                      fontSize: AppText.title,
                       fontWeight: FontWeight.w600,
-                      color: const Color(0xFF6E655B),
+                      color: AppColors.textMuted,
                     ),
                   ),
                   Text(
                     "\$250.00",
                     style: GoogleFonts.cormorantGaramond(
-                      fontSize: 24,
+                      fontSize: AppText.heading,
                       fontWeight: FontWeight.w700,
-                      color: const Color(0xFF2D2926),
+                      color: AppColors.text,
                     ),
                   ),
                 ],
@@ -607,16 +611,16 @@ class AppointmentSummaryPage extends StatelessWidget {
                       builder: (context) => AlertDialog(
                         title: Text(
                           "Booking Confirmed",
-                          style: GoogleFonts.comfortaa(
+                          style: GoogleFonts.inter(
                             fontWeight: FontWeight.w700,
-                            color: const Color(0xFF2D2926),
+                            color: AppColors.text,
                           ),
                         ),
                         content: Text(
                           "Your appointment has been successfully booked.\n\n"
                           "We look forward to seeing you at The Atelier Suite!",
-                          style: GoogleFonts.comfortaa(
-                            color: const Color(0xFF6E655B),
+                          style: GoogleFonts.inter(
+                            color: AppColors.textMuted,
                           ),
                         ),
                         actions: [
@@ -627,9 +631,9 @@ class AppointmentSummaryPage extends StatelessWidget {
                             },
                             child: Text(
                               "OK",
-                              style: GoogleFonts.comfortaa(
+                              style: GoogleFonts.inter(
                                 fontWeight: FontWeight.w600,
-                                color: const Color(0xFF5D4E37),
+                                color: AppColors.accent,
                               ),
                             ),
                           ),
@@ -638,17 +642,17 @@ class AppointmentSummaryPage extends StatelessWidget {
                     );
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF5D4E37),
+                    backgroundColor: AppColors.accent,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(AppRadius.medium),
                     ),
                   ),
                   child: Text(
                     "CONFIRM APPOINTMENT",
-                    style: GoogleFonts.comfortaa(
-                      fontSize: 16,
+                    style: GoogleFonts.inter(
+                      fontSize: AppText.title,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -658,9 +662,9 @@ class AppointmentSummaryPage extends StatelessWidget {
               Center(
                 child: Text(
                   "FREE CANCELLATION UP TO 24 HOURS BEFORE",
-                  style: GoogleFonts.comfortaa(
-                    color: Colors.black54,
-                    fontSize: 11,
+                  style: GoogleFonts.inter(
+                    color: AppColors.textMuted,
+                    fontSize: AppText.caption,
                   ),
                 ),
               ),
@@ -679,24 +683,24 @@ class AppointmentSummaryPage extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.medium),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
             label,
-            style: GoogleFonts.comfortaa(
-              fontSize: 13,
-              color: const Color(0xFF6E655B),
+            style: GoogleFonts.inter(
+              fontSize: AppText.body,
+              color: AppColors.textMuted,
             ),
           ),
           Text(
             value,
-            style: GoogleFonts.comfortaa(
-              fontSize: 13,
+            style: GoogleFonts.inter(
+              fontSize: AppText.body,
               fontWeight: FontWeight.w600,
-              color: const Color(0xFF2D2926),
+              color: AppColors.text,
             ),
           ),
         ],

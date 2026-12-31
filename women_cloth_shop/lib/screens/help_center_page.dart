@@ -1,24 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class HelpCenterPage extends StatelessWidget {
   const HelpCenterPage({super.key});
 
-  static const Color darkText = Color(0xFF2D2926);
-  static const Color accent = Color(0xFFC5A081);
+  static const Color darkText = AppColors.text;
+  static const Color accent = AppColors.accent;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F7F2),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF9F7F2),
+        backgroundColor: AppColors.background,
         elevation: 0,
         centerTitle: true,
         iconTheme: const IconThemeData(color: darkText),
         title: Text(
           "Help Center",
-          style: GoogleFonts.comfortaa(
+          style: GoogleFonts.inter(
             color: darkText,
             fontWeight: FontWeight.bold,
           ),
@@ -72,7 +73,7 @@ class HelpCenterPage extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadius.large),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.05),
@@ -89,8 +90,8 @@ class HelpCenterPage extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: Text(
                 title,
-                style: GoogleFonts.comfortaa(
-                  fontSize: 16,
+                style: GoogleFonts.inter(
+                  fontSize: AppText.title,
                   fontWeight: FontWeight.bold,
                   color: darkText,
                 ),
@@ -109,7 +110,7 @@ class HelpCenterPage extends StatelessWidget {
     return ExpansionTile(
       title: Text(
         question,
-        style: GoogleFonts.comfortaa(
+        style: GoogleFonts.inter(
           fontWeight: FontWeight.w600,
           color: darkText,
         ),
@@ -119,7 +120,7 @@ class HelpCenterPage extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           child: Text(
             answer,
-            style: GoogleFonts.comfortaa(color: Colors.black54),
+            style: GoogleFonts.inter(color: AppColors.textMuted),
           ),
         ),
       ],
@@ -132,16 +133,15 @@ class HelpCenterPage extends StatelessWidget {
       leading: Icon(icon, color: accent),
       title: Text(
         title,
-        style: GoogleFonts.comfortaa(
+        style: GoogleFonts.inter(
           color: darkText,
           fontWeight: FontWeight.w600,
         ),
       ),
       subtitle: Text(
         subtitle,
-        style: GoogleFonts.comfortaa(color: Colors.black54),
+        style: GoogleFonts.inter(color: AppColors.textMuted),
       ),
-      onTap: () {},
     );
   }
 }

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../app_image.dart';
 import '../../models/related_item.dart';
 
 class StyleItWithSection extends StatelessWidget {
@@ -12,8 +14,8 @@ class StyleItWithSection extends StatelessWidget {
     required this.onItemTap,
   });
 
-  static const Color accent = Color(0xFFC5A081);
-  static const Color darkText = Color(0xFF2D2926);
+  static const Color accent = AppColors.accent;
+  static const Color darkText = AppColors.text;
 
   Widget _buildImage(String path) {
     if (path.startsWith('http')) {
@@ -24,14 +26,15 @@ class StyleItWithSection extends StatelessWidget {
         height: 160,
         errorBuilder: (context, error, stackTrace) {
           return Container(
-            color: Colors.grey[200],
+            color: AppColors.surfaceMuted,
             child: const Icon(Icons.image_not_supported),
           );
         },
       );
     } else {
-      return Image.asset(
+      return AppImage(
         path,
+        decodeWidth: 300,
         fit: BoxFit.cover,
         width: double.infinity,
         height: 160,
@@ -54,7 +57,7 @@ class StyleItWithSection extends StatelessWidget {
               padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
                 color: accent.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(AppRadius.small),
               ),
               child:
                   const Icon(Icons.diamond_outlined, size: 16, color: accent),
@@ -62,8 +65,8 @@ class StyleItWithSection extends StatelessWidget {
             const SizedBox(width: 10),
             Text(
               'Style It With',
-              style: GoogleFonts.comfortaa(
-                fontSize: 16,
+              style: GoogleFonts.inter(
+                fontSize: AppText.title,
                 fontWeight: FontWeight.w700,
                 color: darkText,
               ),
@@ -75,9 +78,9 @@ class StyleItWithSection extends StatelessWidget {
           padding: const EdgeInsets.only(left: 32),
           child: Text(
             'Complete the look with these items',
-            style: GoogleFonts.comfortaa(
-              fontSize: 11,
-              color: Colors.black45,
+            style: GoogleFonts.inter(
+              fontSize: AppText.caption,
+              color: AppColors.textMuted,
             ),
           ),
         ),
@@ -104,7 +107,7 @@ class StyleItWithSection extends StatelessWidget {
                       Container(
                         height: 160,
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(AppRadius.medium),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withOpacity(0.05),
@@ -140,9 +143,9 @@ class StyleItWithSection extends StatelessWidget {
                               child: Text(
                                 'Tap to view',
                                 textAlign: TextAlign.center,
-                                style: GoogleFonts.comfortaa(
+                                style: GoogleFonts.inter(
                                   color: Colors.white,
-                                  fontSize: 10,
+                                  fontSize: AppText.caption,
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
@@ -158,8 +161,8 @@ class StyleItWithSection extends StatelessWidget {
                         item.name,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.comfortaa(
-                          fontSize: 12,
+                        style: GoogleFonts.inter(
+                          fontSize: AppText.body,
                           fontWeight: FontWeight.w600,
                           color: darkText,
                         ),
@@ -171,22 +174,22 @@ class StyleItWithSection extends StatelessWidget {
                       Row(
                         children: [
                           const Icon(Icons.star,
-                              size: 12, color: Color(0xFFFFB800)),
+                              size: 12, color: AppColors.star),
                           const SizedBox(width: 4),
                           Text(
                             '${item.rating}',
-                            style: GoogleFonts.comfortaa(
-                              fontSize: 11,
-                              color: Colors.black54,
+                            style: GoogleFonts.inter(
+                              fontSize: AppText.caption,
+                              color: AppColors.textMuted,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                           const SizedBox(width: 4),
                           Text(
                             '(${item.reviewCount})',
-                            style: GoogleFonts.comfortaa(
-                              fontSize: 10,
-                              color: Colors.black38,
+                            style: GoogleFonts.inter(
+                              fontSize: AppText.caption,
+                              color: AppColors.textMuted,
                             ),
                           ),
                         ],
@@ -197,8 +200,8 @@ class StyleItWithSection extends StatelessWidget {
                       // PRICE
                       Text(
                         item.price,
-                        style: GoogleFonts.comfortaa(
-                          fontSize: 14,
+                        style: GoogleFonts.inter(
+                          fontSize: AppText.body,
                           fontWeight: FontWeight.bold,
                           color: accent,
                         ),

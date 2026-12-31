@@ -1,4 +1,7 @@
+import 'package:flutter/foundation.dart';
+
 import '../services/firestore_service.dart';
+import '../services/messenger.dart';
 
 class WishlistItem {
   final String id;
@@ -18,38 +21,46 @@ class WishlistItem {
 
 /// Local in-memory wishlist cache. Changes are synced to Firestore.
 final List<WishlistItem> wishlist = <WishlistItem>[];
-final FirestoreService _firestore = FirestoreService();
 
-/// Callback for count changes
-typedef WishlistCountCallback = void Function(int count);
-WishlistCountCallback? onWishlistCountChanged;
+/// Notifies every listening widget when the wishlist changes.
+final ValueNotifier<int> wishlistChanges = ValueNotifier<int>(0);
 
-void _notifyCountChange() {
-  if (onWishlistCountChanged != null) {
-    onWishlistCountChanged!(wishlist.length);
-  }
-}
+const _saveFailed = "Couldn't save your wishlist. Check your connection.";
+
+void _changed() => wishlistChanges.value++;
 
 /// Load wishlist from Firestore into local cache
 Future<void> loadWishlistFromFirestore() async {
-  final items = await _firestore.loadWishlistFromFirestore();
-  wishlist.clear();
-  wishlist.addAll(items);
-  _notifyCountChange();
+  final items = await firestoreService.loadWishlistFromFirestore();
+  wishlist
+    ..clear()
+    ..addAll(items);
+  _changed();
 }
 
 /// Add to wishlist (local + Firestore). Avoids duplicates by id.
 void addToWishlist(WishlistItem item) {
-  if (!wishlist.any((w) => w.id == item.id)) {
-    wishlist.insert(0, item);
-    _firestore.addToWishlistFirestore(item);
-    _notifyCountChange();
-  }
+  if (wishlist.any((w) => w.id == item.id)) return;
+  wishlist.insert(0, item);
+  saveInBackground(
+    () => firestoreService.addToWishlistFirestore(item),
+    failureMessage: _saveFailed,
+  );
+  _changed();
 }
 
 /// Remove from wishlist by id (local + Firestore)
 void removeFromWishlistById(String id) {
   wishlist.removeWhere((w) => w.id == id);
-  _firestore.removeFromWishlistFirestore(id);
-  _notifyCountChange();
+  saveInBackground(
+    () => firestoreService.removeFromWishlistFirestore(id),
+    failureMessage: _saveFailed,
+  );
+  _changed();
+}
+
+/// Forget the wishlist on this device only, e.g. on logout.
+void resetWishlistCache() {
+  wishlist.clear();
+  _changed();
 }

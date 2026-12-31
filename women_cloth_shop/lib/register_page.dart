@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'components/app_image.dart';
 import 'package:women_cloth_shop/services/auth_service.dart';
 import 'login_page.dart';
 
@@ -20,10 +22,10 @@ class _RegisterPageState extends State<RegisterPage> {
   bool _isLoading = false;
   final AuthService _authService = AuthService();
 
-  static const Color _accent = Color(0xFFC5A081);
-  static const Color _darkText = Color(0xFF2D2926);
-  static const Color _mutedText = Color(0xFFA89890);
-  static const Color _fieldBg = Color(0xFFF8F4F0);
+  static const Color _accent = AppColors.accent;
+  static const Color _darkText = AppColors.text;
+  static const Color _mutedText = AppColors.textMuted;
+  static const Color _fieldBg = AppColors.surfaceMuted;
 
   Future<void> _signUp() async {
     final name = _nameController.text.trim();
@@ -85,7 +87,7 @@ class _RegisterPageState extends State<RegisterPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: Colors.red.shade400,
+        backgroundColor: AppColors.error,
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -111,16 +113,18 @@ class _RegisterPageState extends State<RegisterPage> {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFFF9F7F2),
-              Color(0xFFF5EDE6),
-              Color(0xFFF9F7F2),
+              AppColors.background,
+              AppColors.surfaceMuted,
+              AppColors.background,
             ],
           ),
         ),
         child: SafeArea(
           child: SingleChildScrollView(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 28),
+              padding: EdgeInsets.symmetric(
+              horizontal: pagePadding(context, min: 28, maxWidth: 440),
+            ),
               child: Column(
                 children: [
                   const SizedBox(height: 40),
@@ -144,8 +148,9 @@ class _RegisterPageState extends State<RegisterPage> {
                       ],
                     ),
                     child: ClipOval(
-                      child: Image.asset(
-                        'assets/images/logo1.png',
+                      child: AppImage(
+                        'assets/images/logo1.webp',
+                      decodeWidth: 200,
                         fit: BoxFit.cover,
                         width: 80,
                         height: 80,
@@ -159,7 +164,7 @@ class _RegisterPageState extends State<RegisterPage> {
                   Text(
                     "Create Account",
                     style: GoogleFonts.comfortaa(
-                      fontSize: 24,
+                      fontSize: AppText.heading,
                       fontWeight: FontWeight.w700,
                       color: _darkText,
                       height: 1.2,
@@ -172,8 +177,8 @@ class _RegisterPageState extends State<RegisterPage> {
                   Text(
                     "Welcome to NEARY Fashion, \n where every outfit is designed to make you feel \n confident, beautiful, and special✨",
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.comfortaa(
-                      fontSize: 13,
+                    style: GoogleFonts.inter(
+                      fontSize: AppText.body,
                       color: _mutedText,
                       height: 1.6,
                     ),
@@ -186,7 +191,7 @@ class _RegisterPageState extends State<RegisterPage> {
                     padding: const EdgeInsets.all(24),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(24),
+                      borderRadius: BorderRadius.circular(AppRadius.large),
                       boxShadow: [
                         BoxShadow(
                           color: _accent.withOpacity(0.08),
@@ -255,10 +260,10 @@ class _RegisterPageState extends State<RegisterPage> {
 
                         const SizedBox(height: 24),
 
-                        /// Create Account — centered, 40% width
+                        /// Create Account — full width
                         Center(
                           child: SizedBox(
-                            width: MediaQuery.of(context).size.width * 0.4,
+                            width: double.infinity,
                             height: 50,
                             child: ElevatedButton(
                               onPressed: _isLoading ? null : _signUp,
@@ -267,13 +272,13 @@ class _RegisterPageState extends State<RegisterPage> {
                                 foregroundColor: Colors.white,
                                 elevation: 0,
                                 shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(25),
+                                  borderRadius: BorderRadius.circular(AppRadius.large),
                                 ),
                               ),
                               child: Text(
                                 "Create Account",
-                                style: GoogleFonts.comfortaa(
-                                  fontSize: 14,
+                                style: GoogleFonts.inter(
+                                  fontSize: AppText.body,
                                   fontWeight: FontWeight.w600,
                                   letterSpacing: 0.5,
                                 ),
@@ -282,44 +287,6 @@ class _RegisterPageState extends State<RegisterPage> {
                           ),
                         ),
 
-                        const SizedBox(height: 20),
-
-                        /// Divider
-                        Row(
-                          children: [
-                            const Expanded(
-                              child: Divider(color: Color(0xFFEDE0D4)),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 14),
-                              child: Text(
-                                "or sign up with",
-                                style: GoogleFonts.comfortaa(
-                                  fontSize: 11,
-                                  color: _mutedText,
-                                  letterSpacing: 0.5,
-                                ),
-                              ),
-                            ),
-                            const Expanded(
-                              child: Divider(color: Color(0xFFEDE0D4)),
-                            ),
-                          ],
-                        ),
-
-                        const SizedBox(height: 18),
-
-                        /// Social Buttons
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            _socialBtn(Icons.g_mobiledata, const Color(0xFF4285F4)),
-                            const SizedBox(width: 18),
-                            _socialBtn(Icons.apple, Colors.black),
-                            const SizedBox(width: 18),
-                            _socialBtn(Icons.facebook, const Color(0xFF1877F2)),
-                          ],
-                        ),
                       ],
                     ),
                   ),
@@ -332,8 +299,8 @@ class _RegisterPageState extends State<RegisterPage> {
                     children: [
                       Text(
                         "Already have an account? ",
-                        style: GoogleFonts.comfortaa(
-                          fontSize: 13,
+                        style: GoogleFonts.inter(
+                          fontSize: AppText.body,
                           color: _mutedText,
                         ),
                       ),
@@ -343,8 +310,8 @@ class _RegisterPageState extends State<RegisterPage> {
                         },
                         child: Text(
                           "Sign In",
-                          style: GoogleFonts.comfortaa(
-                            fontSize: 13,
+                          style: GoogleFonts.inter(
+                            fontSize: AppText.body,
                             color: _accent,
                             fontWeight: FontWeight.w600,
                           ),
@@ -367,8 +334,8 @@ class _RegisterPageState extends State<RegisterPage> {
   Widget _buildLabel(String text) {
     return Text(
       text,
-      style: GoogleFonts.comfortaa(
-        fontSize: 13,
+      style: GoogleFonts.inter(
+        fontSize: AppText.body,
         fontWeight: FontWeight.w600,
         color: _darkText,
       ),
@@ -386,15 +353,15 @@ class _RegisterPageState extends State<RegisterPage> {
     return TextField(
       controller: controller,
       obscureText: obscure,
-      style: GoogleFonts.comfortaa(
-        fontSize: 14,
+      style: GoogleFonts.inter(
+        fontSize: AppText.body,
         color: _darkText,
       ),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: GoogleFonts.comfortaa(
-          fontSize: 14,
-          color: _mutedText.withOpacity(0.6),
+        hintStyle: GoogleFonts.inter(
+          fontSize: AppText.body,
+          color: _mutedText,
         ),
         prefixIcon: Icon(icon, color: _accent, size: 20),
         suffixIcon: suffix,
@@ -405,35 +372,14 @@ class _RegisterPageState extends State<RegisterPage> {
           vertical: 16,
         ),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AppRadius.medium),
           borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AppRadius.medium),
           borderSide: BorderSide(color: _accent.withOpacity(0.5), width: 1.5),
         ),
       ),
-    );
-  }
-
-  // ── Social Icon ──
-  Widget _socialBtn(IconData icon, Color color) {
-    return Container(
-      width: 52,
-      height: 52,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        shape: BoxShape.circle,
-        border: Border.all(color: const Color(0xFFEDE0D4), width: 1.5),
-        boxShadow: [
-          BoxShadow(
-            color: _accent.withOpacity(0.06),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Icon(icon, color: color, size: 24),
     );
   }
 }

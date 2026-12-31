@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class PriceBreakdown extends StatelessWidget {
@@ -17,8 +18,8 @@ class PriceBreakdown extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.grey[50],
-        borderRadius: BorderRadius.circular(8),
+        color: AppColors.surfaceMuted,
+        borderRadius: BorderRadius.circular(AppRadius.small),
       ),
       child: Column(
         children: [
@@ -44,18 +45,18 @@ class PriceBreakdown extends StatelessWidget {
       children: [
         Text(
           label,
-          style: GoogleFonts.comfortaa(
-            fontSize: 14,
+          style: GoogleFonts.inter(
+            fontSize: AppText.body,
             fontWeight: isBold ? FontWeight.w700 : FontWeight.w400,
-            color: Colors.black87,
+            color: AppColors.text,
           ),
         ),
         Text(
           amount,
-          style: GoogleFonts.comfortaa(
-            fontSize: 14,
+          style: GoogleFonts.inter(
+            fontSize: AppText.body,
             fontWeight: isBold ? FontWeight.w700 : FontWeight.w400,
-            color: Colors.black87,
+            color: AppColors.text,
           ),
         ),
       ],

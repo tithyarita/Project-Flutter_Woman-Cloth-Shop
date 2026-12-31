@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class ContactPage extends StatelessWidget {
   const ContactPage({super.key});
 
-  static const Color darkText = Color(0xFF2D2926);
-  static const Color accent = Color(0xFFC5A081);
-  static const Color bgLight = Color(0xFFF9F7F2);
+  static const Color darkText = AppColors.text;
+  static const Color accent = AppColors.accent;
+  static const Color bgLight = AppColors.background;
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +20,7 @@ class ContactPage extends StatelessWidget {
         iconTheme: const IconThemeData(color: darkText),
         title: Text(
           "Contact Us",
-          style: GoogleFonts.comfortaa(
+          style: GoogleFonts.inter(
             color: darkText,
             fontWeight: FontWeight.bold,
           ),
@@ -41,7 +42,7 @@ class ContactPage extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                 ),
-                borderRadius: BorderRadius.circular(24),
+                borderRadius: BorderRadius.circular(AppRadius.large),
               ),
               child: Column(
                 children: [
@@ -50,7 +51,7 @@ class ContactPage extends StatelessWidget {
                     height: 72,
                     decoration: BoxDecoration(
                       color: accent,
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(AppRadius.large),
                       boxShadow: [
                         BoxShadow(
                           color: accent.withOpacity(0.25),
@@ -70,8 +71,8 @@ class ContactPage extends StatelessWidget {
                   const SizedBox(height: 14),
                   Text(
                     "We'd Love to Hear From You 💬",
-                    style: GoogleFonts.comfortaa(
-                      fontSize: 18,
+                    style: GoogleFonts.inter(
+                      fontSize: AppText.title,
                       fontWeight: FontWeight.bold,
                       color: darkText,
                     ),
@@ -80,9 +81,9 @@ class ContactPage extends StatelessWidget {
                   Text(
                     "Got a question, suggestion, or just want to say hi?\nDrop us a message — we're here for you!",
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.comfortaa(
-                      fontSize: 12.5,
-                      color: Colors.black54,
+                    style: GoogleFonts.inter(
+                      fontSize: AppText.body,
+                      color: AppColors.textMuted,
                       height: 1.6,
                     ),
                   ),
@@ -107,7 +108,7 @@ class ContactPage extends StatelessWidget {
               title: "Phone",
               detail: "+855 12 345 678",
               subtitle: "Mon–Sat, 9AM – 6PM",
-              color: const Color(0xFFE8A87C),
+              color: AppColors.accent,
             ),
             const SizedBox(height: 12),
 
@@ -136,7 +137,7 @@ class ContactPage extends StatelessWidget {
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(AppRadius.large),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withOpacity(0.04),
@@ -154,15 +155,15 @@ class ContactPage extends StatelessWidget {
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
                           color: accent.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(AppRadius.small),
                         ),
                         child: const Icon(Icons.send_rounded, size: 18, color: accent),
                       ),
                       const SizedBox(width: 12),
                       Text(
                         "Send Us a Message",
-                        style: GoogleFonts.comfortaa(
-                          fontSize: 16,
+                        style: GoogleFonts.inter(
+                          fontSize: AppText.title,
                           fontWeight: FontWeight.bold,
                           color: darkText,
                         ),
@@ -173,47 +174,47 @@ class ContactPage extends StatelessWidget {
                   TextField(
                     decoration: InputDecoration(
                       hintText: "Your Name",
-                      hintStyle: GoogleFonts.comfortaa(fontSize: 13, color: Colors.black38),
+                      hintStyle: GoogleFonts.inter(fontSize: AppText.body, color: AppColors.textMuted),
                       filled: true,
                       fillColor: bgLight,
                       border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(AppRadius.medium),
                         borderSide: BorderSide.none,
                       ),
                       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                     ),
-                    style: GoogleFonts.comfortaa(fontSize: 13, color: darkText),
+                    style: GoogleFonts.inter(fontSize: AppText.body, color: darkText),
                   ),
                   const SizedBox(height: 12),
                   TextField(
                     decoration: InputDecoration(
                       hintText: "Your Email",
-                      hintStyle: GoogleFonts.comfortaa(fontSize: 13, color: Colors.black38),
+                      hintStyle: GoogleFonts.inter(fontSize: AppText.body, color: AppColors.textMuted),
                       filled: true,
                       fillColor: bgLight,
                       border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(AppRadius.medium),
                         borderSide: BorderSide.none,
                       ),
                       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                     ),
-                    style: GoogleFonts.comfortaa(fontSize: 13, color: darkText),
+                    style: GoogleFonts.inter(fontSize: AppText.body, color: darkText),
                   ),
                   const SizedBox(height: 12),
                   TextField(
                     maxLines: 4,
                     decoration: InputDecoration(
                       hintText: "Your Message...",
-                      hintStyle: GoogleFonts.comfortaa(fontSize: 13, color: Colors.black38),
+                      hintStyle: GoogleFonts.inter(fontSize: AppText.body, color: AppColors.textMuted),
                       filled: true,
                       fillColor: bgLight,
                       border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(AppRadius.medium),
                         borderSide: BorderSide.none,
                       ),
                       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                     ),
-                    style: GoogleFonts.comfortaa(fontSize: 13, color: darkText),
+                    style: GoogleFonts.inter(fontSize: AppText.body, color: darkText),
                   ),
                   const SizedBox(height: 16),
                   SizedBox(
@@ -234,13 +235,13 @@ class ContactPage extends StatelessWidget {
                         foregroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(AppRadius.medium),
                         ),
                       ),
                       child: Text(
                         "SEND MESSAGE",
-                        style: GoogleFonts.comfortaa(
-                          fontSize: 13,
+                        style: GoogleFonts.inter(
+                          fontSize: AppText.body,
                           fontWeight: FontWeight.w600,
                           letterSpacing: 1,
                         ),
@@ -259,7 +260,7 @@ class ContactPage extends StatelessWidget {
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(AppRadius.large),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withOpacity(0.04),
@@ -277,15 +278,15 @@ class ContactPage extends StatelessWidget {
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
                           color: accent.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(AppRadius.small),
                         ),
                         child: const Icon(Icons.help_outline_rounded, size: 18, color: accent),
                       ),
                       const SizedBox(width: 12),
                       Text(
                         "Quick Answers",
-                        style: GoogleFonts.comfortaa(
-                          fontSize: 16,
+                        style: GoogleFonts.inter(
+                          fontSize: AppText.title,
                           fontWeight: FontWeight.bold,
                           color: darkText,
                         ),
@@ -308,9 +309,9 @@ class ContactPage extends StatelessWidget {
             Center(
               child: Text(
                 "Thank you for being part of our story 💖",
-                style: GoogleFonts.comfortaa(
-                  fontSize: 12,
-                  color: Colors.black38,
+                style: GoogleFonts.inter(
+                  fontSize: AppText.body,
+                  color: AppColors.textMuted,
                   fontStyle: FontStyle.italic,
                 ),
               ),
@@ -334,7 +335,7 @@ class ContactPage extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppRadius.medium),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.04),
@@ -349,7 +350,7 @@ class ContactPage extends StatelessWidget {
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
               color: color.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppRadius.medium),
             ),
             child: Icon(icon, size: 22, color: color),
           ),
@@ -360,17 +361,17 @@ class ContactPage extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: GoogleFonts.comfortaa(
-                    fontSize: 12,
-                    color: Colors.black45,
+                  style: GoogleFonts.inter(
+                    fontSize: AppText.body,
+                    color: AppColors.textMuted,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   detail,
-                  style: GoogleFonts.comfortaa(
-                    fontSize: 13.5,
+                  style: GoogleFonts.inter(
+                    fontSize: AppText.body,
                     fontWeight: FontWeight.bold,
                     color: darkText,
                   ),
@@ -378,9 +379,9 @@ class ContactPage extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   subtitle,
-                  style: GoogleFonts.comfortaa(
-                    fontSize: 10.5,
-                    color: Colors.black38,
+                  style: GoogleFonts.inter(
+                    fontSize: AppText.caption,
+                    color: AppColors.textMuted,
                     fontStyle: FontStyle.italic,
                   ),
                 ),
@@ -398,8 +399,8 @@ class ContactPage extends StatelessWidget {
       children: [
         Text(
           question,
-          style: GoogleFonts.comfortaa(
-            fontSize: 12.5,
+          style: GoogleFonts.inter(
+            fontSize: AppText.body,
             fontWeight: FontWeight.w600,
             color: darkText,
           ),
@@ -407,9 +408,9 @@ class ContactPage extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           answer,
-          style: GoogleFonts.comfortaa(
-            fontSize: 12,
-            color: Colors.black54,
+          style: GoogleFonts.inter(
+            fontSize: AppText.body,
+            color: AppColors.textMuted,
           ),
         ),
       ],

@@ -1,7 +1,8 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../models/cart_store.dart';
+import '../pages/main_shell.dart';
 import '../models/wishlist_store.dart';
 
 class GlassBottomNavWidget extends StatefulWidget {
@@ -14,36 +15,7 @@ class GlassBottomNavWidget extends StatefulWidget {
 }
 
 class _GlassBottomNavWidgetState extends State<GlassBottomNavWidget> {
-  int _cartCount = cart.length;
-  int _wishlistCount = wishlist.length;
-
-  static const Color accent = Color(0xFFC5A081);
-  static const Color darkText = Color(0xFF2D2926);
-
-  @override
-  void initState() {
-    super.initState();
-    _cartCount = cart.length;
-    _wishlistCount = wishlist.length;
-
-    onCartCountChanged = (count) {
-      if (mounted) {
-        setState(() => _cartCount = count);
-      }
-    };
-    onWishlistCountChanged = (count) {
-      if (mounted) {
-        setState(() => _wishlistCount = count);
-      }
-    };
-  }
-
-  @override
-  void dispose() {
-    onCartCountChanged = null;
-    onWishlistCountChanged = null;
-    super.dispose();
-  }
+  static const Color accent = AppColors.accent;
 
   final List<_NavItem> _navItems = [
     _NavItem(
@@ -60,132 +32,127 @@ class _GlassBottomNavWidgetState extends State<GlassBottomNavWidget> {
         icon: Icons.person_outline, activeIcon: Icons.person, label: 'Profile'),
   ];
 
-  void _onItemTap(int index) {
-    final routes = ['/shop', '/wishlist', '/cart', '/profile'];
-    Navigator.pushNamed(context, routes[index]);
-  }
-
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(28),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-          child: Container(
-            height: 68,
-            decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.88),
-              borderRadius: BorderRadius.circular(28),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.08),
-                  blurRadius: 20,
-                  offset: const Offset(0, 6),
-                ),
-                BoxShadow(
-                  color: accent.withOpacity(0.06),
-                  blurRadius: 8,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: List.generate(_navItems.length, (i) {
-                final item = _navItems[i];
-                final isSelected = i == widget.selectedIndex;
-                final badgeCount = i == 1
-                    ? _wishlistCount
-                    : i == 2
-                        ? _cartCount
-                        : 0;
+    return ListenableBuilder(
+      listenable: Listenable.merge([cartChanges, wishlistChanges]),
+      builder: (context, _) => _buildBar(context),
+    );
+  }
 
-                return Expanded(
-                  child: GestureDetector(
-                    onTap: () => _onItemTap(i),
-                    behavior: HitTestBehavior.opaque,
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 250),
-                      curve: Curves.easeOutBack,
-                      margin: EdgeInsets.symmetric(
-                        vertical: 8,
-                        horizontal: isSelected ? 4 : 0,
-                      ),
-                      decoration: BoxDecoration(
-                        color: isSelected
-                            ? accent.withOpacity(0.12)
-                            : Colors.transparent,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Stack(
-                            clipBehavior: Clip.none,
-                            children: [
-                              AnimatedContainer(
-                                duration:
-                                    const Duration(milliseconds: 250),
-                                curve: Curves.easeOutBack,
-                                child: Icon(
-                                  isSelected ? item.activeIcon : item.icon,
-                                  size: isSelected ? 24 : 22,
-                                  color: isSelected
-                                      ? accent
-                                      : Colors.grey[400],
-                                ),
+  Widget _buildBar(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        pagePadding(context, min: 16, maxWidth: 520),
+        0,
+        pagePadding(context, min: 16, maxWidth: 520),
+        12,
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(AppRadius.large),
+        child: Container(
+          height: 68,
+          decoration: BoxDecoration(
+            color: Colors.white.withOpacity(0.97),
+            borderRadius: BorderRadius.circular(AppRadius.large),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.08),
+                blurRadius: 20,
+                offset: const Offset(0, 6),
+              ),
+              BoxShadow(
+                color: accent.withOpacity(0.06),
+                blurRadius: 8,
+                offset: const Offset(0, 2),
+              ),
+            ],
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: List.generate(_navItems.length, (i) {
+              final item = _navItems[i];
+              final isSelected = i == widget.selectedIndex;
+              final badgeCount = i == 1
+                  ? wishlist.length
+                  : i == 2
+                      ? cart.length
+                      : 0;
+
+              return Expanded(
+                child: GestureDetector(
+                  onTap: () => openTab(context, i),
+                  behavior: HitTestBehavior.opaque,
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 250),
+                    curve: Curves.easeOutBack,
+                    margin: EdgeInsets.symmetric(
+                      vertical: 8,
+                      horizontal: isSelected ? 4 : 0,
+                    ),
+                    decoration: BoxDecoration(
+                      color: isSelected
+                          ? accent.withOpacity(0.12)
+                          : Colors.transparent,
+                      borderRadius: BorderRadius.circular(AppRadius.large),
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            AnimatedContainer(
+                              duration: const Duration(milliseconds: 250),
+                              curve: Curves.easeOutBack,
+                              child: Icon(
+                                isSelected ? item.activeIcon : item.icon,
+                                size: isSelected ? 24 : 22,
+                                color: isSelected ? accent : AppColors.textMuted,
                               ),
-                              if (badgeCount > 0)
-                                Positioned(
-                                  right: -8,
-                                  top: -4,
-                                  child: Container(
-                                    padding: const EdgeInsets.all(4),
-                                    decoration: const BoxDecoration(
-                                      color: Colors.red,
-                                      shape: BoxShape.circle,
+                            ),
+                            if (badgeCount > 0)
+                              Positioned(
+                                right: -8,
+                                top: -4,
+                                child: Container(
+                                  padding: const EdgeInsets.all(4),
+                                  decoration: const BoxDecoration(
+                                    color: AppColors.error,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  constraints: const BoxConstraints(
+                                      minWidth: 18, minHeight: 18),
+                                  child: Text(
+                                    badgeCount > 99 ? '99+' : '$badgeCount',
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: AppText.caption,
+                                      fontWeight: FontWeight.bold,
                                     ),
-                                    constraints:
-                                        const BoxConstraints(
-                                            minWidth: 18, minHeight: 18),
-                                    child: Text(
-                                      badgeCount > 99
-                                          ? '99+'
-                                          : '$badgeCount',
-                                      style: const TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                      textAlign: TextAlign.center,
-                                    ),
+                                    textAlign: TextAlign.center,
                                   ),
                                 ),
-                            ],
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: 3),
+                        AnimatedDefaultTextStyle(
+                          duration: const Duration(milliseconds: 250),
+                          style: GoogleFonts.inter(
+                            fontSize: isSelected ? AppText.caption : AppText.caption,
+                            fontWeight:
+                                isSelected ? FontWeight.w700 : FontWeight.w500,
+                            color: isSelected ? accent : AppColors.textMuted,
                           ),
-                          const SizedBox(height: 3),
-                          AnimatedDefaultTextStyle(
-                            duration:
-                                const Duration(milliseconds: 250),
-                            style: GoogleFonts.comfortaa(
-                              fontSize: isSelected ? 11 : 10,
-                              fontWeight: isSelected
-                                  ? FontWeight.w700
-                                  : FontWeight.w500,
-                              color:
-                                  isSelected ? accent : Colors.grey[400],
-                            ),
-                            child: Text(item.label),
-                          ),
-                        ],
-                      ),
+                          child: Text(item.label),
+                        ),
+                      ],
                     ),
                   ),
-                );
-              }),
-            ),
+                ),
+              );
+            }),
           ),
         ),
       ),

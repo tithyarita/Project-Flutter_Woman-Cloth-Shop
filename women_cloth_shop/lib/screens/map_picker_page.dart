@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
@@ -83,7 +84,7 @@ class _MapPickerPageState extends State<MapPickerPage> {
                     height: 40,
                     child: const Icon(
                       Icons.location_pin,
-                      color: Colors.red,
+                      color: AppColors.error,
                       size: 40,
                     ),
                   ),
@@ -99,7 +100,7 @@ class _MapPickerPageState extends State<MapPickerPage> {
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadius.medium),
                 boxShadow: const [
                   BoxShadow(color: Colors.black26, blurRadius: 10),
                 ],

@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../pages/main_shell.dart';
+import '../services/session.dart';
 
 class MenuItemData {
   final IconData icon;
@@ -37,7 +40,7 @@ class MenuOverlayWidget extends StatelessWidget {
             child: Container(
               width: MediaQuery.of(context).size.width * 0.65,
               height: double.infinity,
-              color: const Color(0xFFF9F7F2),
+              color: AppColors.background,
               child: Column(
                 children: [
                   // Close button
@@ -50,11 +53,11 @@ class MenuOverlayWidget extends StatelessWidget {
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(AppRadius.medium),
                         ),
                         child: const Icon(
                           Icons.close_rounded,
-                          color: Color(0xFF2D2926),
+                          color: AppColors.text,
                           size: 20,
                         ),
                       ),
@@ -83,7 +86,7 @@ class MenuOverlayWidget extends StatelessWidget {
                   "⋮",
                   style: TextStyle(
                     color: Colors.white54,
-                    fontSize: 32,
+                    fontSize: AppText.display,
                     fontWeight: FontWeight.w100,
                   ),
                 ),
@@ -97,17 +100,18 @@ class MenuOverlayWidget extends StatelessWidget {
 
   void _navigateToRoute(BuildContext context, MenuItemData item) {
     if (item.route == '/logout') {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Logging out..."),
-          behavior: SnackBarBehavior.floating,
-          duration: Duration(seconds: 1),
-        ),
+      logout(context);
+      return;
+    }
+    if (item.route == '/shop' || item.route == '/profile') {
+      openTab(
+        context,
+        item.route == '/shop' ? ShellTab.shop : ShellTab.profile,
       );
       return;
     }
     try {
-      Navigator.pushReplacementNamed(context, item.route);
+      Navigator.pushNamed(context, item.route);
     } catch (_) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -154,25 +158,25 @@ class _MenuContent extends StatelessWidget {
                   width: 48,
                   height: 48,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFC5A081).withOpacity(0.15),
+                    color: AppColors.accent.withOpacity(0.15),
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.person, size: 24, color: Color(0xFFC5A081)),
+                  child: const Icon(Icons.person, size: 24, color: AppColors.accent),
                 ),
                 const SizedBox(height: 8),
                 Text(
                   "Hello!",
-                  style: GoogleFonts.comfortaa(
-                    fontSize: 14,
+                  style: GoogleFonts.inter(
+                    fontSize: AppText.body,
                     fontWeight: FontWeight.bold,
-                    color: const Color(0xFF2D2926),
+                    color: AppColors.text,
                   ),
                 ),
               ],
             ),
           ),
           const SizedBox(height: 16),
-          Container(height: 1, color: const Color(0xFFC5A081).withOpacity(0.1)),
+          Container(height: 1, color: AppColors.accent.withOpacity(0.1)),
           const SizedBox(height: 8),
 
           // Menu items
@@ -189,9 +193,9 @@ class _MenuContent extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
                     margin: const EdgeInsets.only(bottom: 6),
                     decoration: BoxDecoration(
-                      color: isActive ? const Color(0xFFC5A081).withOpacity(0.1) : Colors.white,
-                      borderRadius: BorderRadius.circular(12),
-                      border: isActive ? Border.all(color: const Color(0xFFC5A081).withOpacity(0.3)) : null,
+                      color: isActive ? AppColors.accent.withOpacity(0.1) : Colors.white,
+                      borderRadius: BorderRadius.circular(AppRadius.medium),
+                      border: isActive ? Border.all(color: AppColors.accent.withOpacity(0.3)) : null,
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -199,15 +203,15 @@ class _MenuContent extends StatelessWidget {
                         Icon(
                           item.icon,
                           size: 18,
-                          color: item.isDestructive ? Colors.red : const Color(0xFFC5A081),
+                          color: item.isDestructive ? AppColors.error : AppColors.accent,
                         ),
                         const SizedBox(width: 12),
                         Text(
                           item.label,
-                          style: GoogleFonts.comfortaa(
-                            fontSize: 13,
+                          style: GoogleFonts.inter(
+                            fontSize: AppText.body,
                             fontWeight: FontWeight.w600,
-                            color: item.isDestructive ? Colors.red : const Color(0xFF2D2926),
+                            color: item.isDestructive ? AppColors.error : AppColors.text,
                           ),
                         ),
                       ],
@@ -222,8 +226,8 @@ class _MenuContent extends StatelessWidget {
           Center(
             child: Text(
               "NEARY FASHION",
-              style: GoogleFonts.comfortaa(
-                fontSize: 10,
+              style: GoogleFonts.inter(
+                fontSize: AppText.caption,
                 letterSpacing: 3,
                 color: Colors.black26,
                 fontWeight: FontWeight.w500,

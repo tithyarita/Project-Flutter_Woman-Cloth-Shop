@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../components/app_image.dart';
 
 void main() {
   runApp(const MaterialApp(
@@ -18,9 +20,9 @@ class InterestedPage extends StatefulWidget {
 class _InterestedPageState extends State<InterestedPage> {
   final Set<int> _selected = {};
 
-  static const Color bg = Color(0xFFF9F7F2);
-  static const Color accent = Color(0xFFC5A081);
-  static const Color dark = Color(0xFF2D2926);
+  static const Color bg = AppColors.background;
+  static const Color accent = AppColors.accent;
+  static const Color dark = AppColors.text;
 
   final List<_StyleItem> _items = [
     _StyleItem("Soft Neutral", Icons.wb_sunny_outlined, "Warm & earthy"),
@@ -65,8 +67,9 @@ class _InterestedPageState extends State<InterestedPage> {
                   ],
                 ),
                 child: ClipOval(
-                  child: Image.asset(
-                    '../../assets/images/logo1.png',
+                  child: AppImage(
+                    'assets/images/logo1.webp',
+                    decodeWidth: 200,
                     fit: BoxFit.cover,
                     width: 100,
                     height: 100,
@@ -81,7 +84,7 @@ class _InterestedPageState extends State<InterestedPage> {
                 "Tell us your style",
                 textAlign: TextAlign.center,
                 style: GoogleFonts.comfortaa(
-                  fontSize: 24,
+                  fontSize: AppText.heading,
                   fontWeight: FontWeight.w700,
                   color: dark,
                   height: 1.2,
@@ -92,9 +95,9 @@ class _InterestedPageState extends State<InterestedPage> {
 
               Text(
                 "Pick what you love, we'll do the rest",
-                style: GoogleFonts.comfortaa(
-                  fontSize: 12,
-                  color: Colors.black45,
+                style: GoogleFonts.inter(
+                  fontSize: AppText.body,
+                  color: AppColors.textMuted,
                 ),
               ),
 
@@ -130,7 +133,7 @@ class _InterestedPageState extends State<InterestedPage> {
                           ),
                           decoration: BoxDecoration(
                             color: sel ? accent : Colors.white,
-                            borderRadius: BorderRadius.circular(18),
+                            borderRadius: BorderRadius.circular(AppRadius.medium),
                             border: Border.all(
                               color:
                                   sel ? accent : Colors.black.withOpacity(0.06),
@@ -157,8 +160,8 @@ class _InterestedPageState extends State<InterestedPage> {
                               const SizedBox(width: 8),
                               Text(
                                 item.name,
-                                style: GoogleFonts.comfortaa(
-                                  fontSize: 13,
+                                style: GoogleFonts.inter(
+                                  fontSize: AppText.body,
                                   fontWeight: FontWeight.w600,
                                   color: sel ? Colors.white : dark,
                                 ),
@@ -184,12 +187,12 @@ class _InterestedPageState extends State<InterestedPage> {
                         const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                     decoration: BoxDecoration(
                       color: accent.withOpacity(0.15),
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(AppRadius.medium),
                     ),
                     child: Text(
                       "${_selected.length} style${_selected.length > 1 ? 's' : ''} selected",
-                      style: GoogleFonts.comfortaa(
-                        fontSize: 12,
+                      style: GoogleFonts.inter(
+                        fontSize: AppText.body,
                         color: accent,
                         fontWeight: FontWeight.w600,
                       ),
@@ -211,15 +214,15 @@ class _InterestedPageState extends State<InterestedPage> {
                     foregroundColor: Colors.white,
                     elevation: 0,
                     disabledBackgroundColor: accent.withOpacity(0.25),
-                    disabledForegroundColor: Colors.white54,
+                    disabledForegroundColor: AppColors.textMuted,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(AppRadius.medium),
                     ),
                   ),
                   child: Text(
                     _selected.isNotEmpty ? "Let's Go!" : "Pick your styles",
-                    style: GoogleFonts.comfortaa(
-                      fontSize: 14,
+                    style: GoogleFonts.inter(
+                      fontSize: AppText.body,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 0.5,
                     ),
@@ -235,9 +238,9 @@ class _InterestedPageState extends State<InterestedPage> {
                     context, '/shop', (route) => false),
                 child: Text(
                   "Skip, I'll decide later",
-                  style: GoogleFonts.comfortaa(
-                    fontSize: 12,
-                    color: Colors.black38,
+                  style: GoogleFonts.inter(
+                    fontSize: AppText.body,
+                    color: AppColors.textMuted,
                     fontWeight: FontWeight.w500,
                   ),
                 ),

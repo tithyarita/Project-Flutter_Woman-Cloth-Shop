@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class RateUsPage extends StatefulWidget {
@@ -11,19 +12,19 @@ class RateUsPage extends StatefulWidget {
 class _RateUsPageState extends State<RateUsPage> {
   int rating = 0;
 
-  static const Color darkText = Color(0xFF2D2926);
-  static const Color accent = Color(0xFFC5A081);
+  static const Color darkText = AppColors.text;
+  static const Color accent = AppColors.accent;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F7F2),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF9F7F2),
+        backgroundColor: AppColors.background,
         elevation: 0,
         title: Text(
           "Rate Us",
-          style: GoogleFonts.comfortaa(
+          style: GoogleFonts.inter(
             color: darkText,
             fontWeight: FontWeight.bold,
           ),
@@ -37,8 +38,8 @@ class _RateUsPageState extends State<RateUsPage> {
             const SizedBox(height: 30),
             Text(
               "How do you like our app?",
-              style: GoogleFonts.comfortaa(
-                fontSize: 18,
+              style: GoogleFonts.inter(
+                fontSize: AppText.title,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -53,7 +54,7 @@ class _RateUsPageState extends State<RateUsPage> {
                   icon: Icon(
                     Icons.star,
                     size: 35,
-                    color: index < rating ? Colors.amber : Colors.grey,
+                    color: index < rating ? AppColors.star : AppColors.textMuted,
                   ),
                 );
               }),

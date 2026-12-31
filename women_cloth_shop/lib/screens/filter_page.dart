@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'filter_result_page.dart';
 
@@ -10,9 +11,9 @@ class FilterPage extends StatefulWidget {
 }
 
 class _FilterPageState extends State<FilterPage> {
-  static const Color background = Color(0xFFF9F7F2);
-  static const Color darkText = Color(0xFF2D2926);
-  static const Color accent = Color(0xFFC5A081);
+  static const Color background = AppColors.background;
+  static const Color darkText = AppColors.text;
+  static const Color accent = AppColors.accent;
 
   String selectedCategory = "Knitwear";
   String selectedSize = "M";
@@ -47,7 +48,7 @@ class _FilterPageState extends State<FilterPage> {
         iconTheme: const IconThemeData(color: darkText),
         title: Text(
           "Filters",
-          style: GoogleFonts.comfortaa(
+          style: GoogleFonts.inter(
             color: darkText,
             fontWeight: FontWeight.bold,
           ),
@@ -64,8 +65,8 @@ class _FilterPageState extends State<FilterPage> {
             },
             child: Text(
               "Clear All",
-              style: GoogleFonts.comfortaa(
-                color: Colors.black54,
+              style: GoogleFonts.inter(
+                color: AppColors.textMuted,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -90,7 +91,7 @@ class _FilterPageState extends State<FilterPage> {
                     padding: const EdgeInsets.symmetric(horizontal: 4),
                     child: Text(
                       c,
-                      style: GoogleFonts.comfortaa(
+                      style: GoogleFonts.inter(
                         color: isSelected ? Colors.white : darkText,
                         fontWeight: FontWeight.w600,
                       ),
@@ -143,7 +144,7 @@ class _FilterPageState extends State<FilterPage> {
                     padding: const EdgeInsets.symmetric(horizontal: 4),
                     child: Text(
                       s,
-                      style: GoogleFonts.comfortaa(
+                      style: GoogleFonts.inter(
                         color: isSelected ? Colors.white : darkText,
                         fontWeight: FontWeight.w600,
                       ),
@@ -160,7 +161,7 @@ class _FilterPageState extends State<FilterPage> {
             const SizedBox(height: 10),
             RangeSlider(
               activeColor: accent,
-              inactiveColor: Colors.grey.shade300,
+              inactiveColor: AppColors.border,
               values: priceRange,
               min: 0,
               max: 1000,
@@ -181,7 +182,7 @@ class _FilterPageState extends State<FilterPage> {
                   backgroundColor: accent,
                   padding: const EdgeInsets.all(16),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(AppRadius.medium),
                   ),
                 ),
                 onPressed: () {
@@ -200,7 +201,7 @@ class _FilterPageState extends State<FilterPage> {
                 },
                 child: Text(
                   "SHOW RESULTS",
-                  style: GoogleFonts.comfortaa(
+                  style: GoogleFonts.inter(
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
                   ),
@@ -216,8 +217,8 @@ class _FilterPageState extends State<FilterPage> {
   Widget _sectionTitle(String text) {
     return Text(
       text,
-      style: GoogleFonts.comfortaa(
-        fontSize: 14,
+      style: GoogleFonts.inter(
+        fontSize: AppText.body,
         fontWeight: FontWeight.bold,
         color: darkText,
         letterSpacing: 1,

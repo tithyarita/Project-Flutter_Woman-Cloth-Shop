@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -10,10 +11,9 @@ import 'wishlist_page.dart';
 import 'filter_page.dart';
 import 'edit_profile_page.dart';
 import '../components/glass_bottom_nav_widget.dart';
-import '../models/wishlist_store.dart';
-import '../login_page.dart';
 import '../services/auth_service.dart';
 import '../services/profile_service.dart';
+import '../services/session.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -42,11 +42,15 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   Future<void> _loadProfileImage() async {
-    final profile = await _profileService.getProfile();
-    if (profile != null && mounted) {
-      setState(() {
-        _photoBase64 = profile['photoBase64'] as String?;
-      });
+    try {
+      final profile = await _profileService.getProfile();
+      if (profile != null && mounted) {
+        setState(() {
+          _photoBase64 = profile['photoBase64'] as String?;
+        });
+      }
+    } catch (e) {
+      debugPrint('Loading the profile photo failed: $e');
     }
   }
 
@@ -62,18 +66,8 @@ class _ProfilePageState extends State<ProfilePage> {
     }
   }
 
-  Future<void> _logout() async {
-    await _authService.signOut();
-    if (!mounted) return;
-    Navigator.pushAndRemoveUntil(
-      context,
-      MaterialPageRoute(builder: (_) => const LoginPage()),
-      (route) => false,
-    );
-  }
-
-  static const Color accent = Color(0xFFC5A081);
-  static const Color darkText = Color(0xFF2D2926);
+  static const Color accent = AppColors.accent;
+  static const Color darkText = AppColors.text;
 
   @override
   Widget build(BuildContext context) {
@@ -82,16 +76,16 @@ class _ProfilePageState extends State<ProfilePage> {
     final initial = name.isNotEmpty ? name[0].toUpperCase() : "U";
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F7F2),
+      backgroundColor: AppColors.background,
 
       // APP BAR
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF9F7F2),
+        backgroundColor: AppColors.background,
         elevation: 0,
         centerTitle: true,
         title: Text(
           "Profile",
-          style: GoogleFonts.comfortaa(
+          style: GoogleFonts.inter(
             color: darkText,
             fontWeight: FontWeight.bold,
           ),
@@ -100,7 +94,7 @@ class _ProfilePageState extends State<ProfilePage> {
         // FILTER BUTTON NAVIGATION
         actions: [
           IconButton(
-            icon: const Icon(Icons.filter_list, color: Colors.black54),
+            icon: const Icon(Icons.filter_list, color: AppColors.textMuted),
             onPressed: () {
               Navigator.of(context).push(
                 MaterialPageRoute(
@@ -124,7 +118,7 @@ class _ProfilePageState extends State<ProfilePage> {
               child: Container(
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(22),
+                  borderRadius: BorderRadius.circular(AppRadius.large),
                   color: Colors.white,
                   boxShadow: [
                     BoxShadow(
@@ -152,7 +146,7 @@ class _ProfilePageState extends State<ProfilePage> {
                             ? Text(
                                 initial,
                                 style: GoogleFonts.comfortaa(
-                                  fontSize: 28,
+                                  fontSize: AppText.display,
                                   fontWeight: FontWeight.bold,
                                   color: accent,
                                 ),
@@ -167,8 +161,8 @@ class _ProfilePageState extends State<ProfilePage> {
                         children: [
                           Text(
                             name,
-                            style: GoogleFonts.comfortaa(
-                              fontSize: 18,
+                            style: GoogleFonts.inter(
+                              fontSize: AppText.title,
                               fontWeight: FontWeight.bold,
                               color: darkText,
                             ),
@@ -176,15 +170,15 @@ class _ProfilePageState extends State<ProfilePage> {
                           const SizedBox(height: 4),
                           Text(
                             email,
-                            style: GoogleFonts.comfortaa(
-                              fontSize: 13,
-                              color: Colors.black54,
+                            style: GoogleFonts.inter(
+                              fontSize: AppText.body,
+                              color: AppColors.textMuted,
                             ),
                           ),
                         ],
                       ),
                     ),
-                    const Icon(Icons.edit, color: Colors.black45),
+                    const Icon(Icons.edit, color: AppColors.textMuted),
                   ],
                 ),
               ),
@@ -238,10 +232,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (_) => WishlistPage(
-                          items: wishlist,
-                          currentProductId: "",
-                        ),
+                        builder: (_) => const WishlistPage(),
                       ),
                     );
                   },
@@ -250,7 +241,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   Icons.logout,
                   "Logout",
                   isDanger: true,
-                  onTap: _logout,
+                  onTap: () => logout(context),
                 ),
               ],
             ),
@@ -268,7 +259,7 @@ class _ProfilePageState extends State<ProfilePage> {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(AppRadius.large),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.05),
@@ -285,8 +276,8 @@ class _ProfilePageState extends State<ProfilePage> {
               alignment: Alignment.centerLeft,
               child: Text(
                 title,
-                style: GoogleFonts.comfortaa(
-                  fontSize: 16,
+                style: GoogleFonts.inter(
+                  fontSize: AppText.title,
                   fontWeight: FontWeight.bold,
                   color: darkText,
                 ),
@@ -306,15 +297,15 @@ class _ProfilePageState extends State<ProfilePage> {
       leading: Icon(icon, color: accent),
       title: Text(
         title,
-        style: GoogleFonts.comfortaa(
-          fontSize: 12,
-          color: Colors.black54,
+        style: GoogleFonts.inter(
+          fontSize: AppText.body,
+          color: AppColors.textMuted,
         ),
       ),
       subtitle: Text(
         value,
-        style: GoogleFonts.comfortaa(
-          fontSize: 14,
+        style: GoogleFonts.inter(
+          fontSize: AppText.body,
           fontWeight: FontWeight.w600,
           color: darkText,
         ),
@@ -332,12 +323,12 @@ class _ProfilePageState extends State<ProfilePage> {
     return ListTile(
       leading: Icon(
         icon,
-        color: isDanger ? Colors.red : accent,
+        color: isDanger ? AppColors.error : accent,
       ),
       title: Text(
         title,
-        style: GoogleFonts.comfortaa(
-          color: isDanger ? Colors.red : darkText,
+        style: GoogleFonts.inter(
+          color: isDanger ? AppColors.error : darkText,
           fontWeight: FontWeight.w600,
         ),
       ),

@@ -68,6 +68,8 @@ flutter:
   uses-material-design: true
   assets:
   - assets/images/
+  # Bundled so google_fonts doesn't download them while the app is running.
+  - google_fonts/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

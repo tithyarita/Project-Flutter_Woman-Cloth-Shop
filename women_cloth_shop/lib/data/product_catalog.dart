@@ -1,6 +1,10 @@
+import 'products.dart';
+import 'products_grid.dart';
 import '../models/related_item.dart';
 import '../models/customer_review.dart';
 
+// List only photos of the product itself in 'images'. With two or more, the
+// product page lets people swipe between them.
 class ProductCatalog {
   static const List<Map<String, String>> _defaultColors = [
     {'name': 'Beige', 'hex': '#D4C5B9'},
@@ -18,11 +22,7 @@ class ProductCatalog {
       'oldPrice': '\$79',
       'rating': 4.8,
       'reviews': 234,
-      'images': [
-        'assets/images/fashion1.jpg',
-        'assets/images/fashion2.jpg',
-        'assets/images/fashion3.jpg',
-      ],
+      'images': ['assets/images/fashion1.jpg'],
       'colors': _defaultColors,
       'sizes': _defaultSizes,
       'modelHeight': "5'7\"",
@@ -39,11 +39,7 @@ class ProductCatalog {
       'oldPrice': '\$99',
       'rating': 4.6,
       'reviews': 189,
-      'images': [
-        'assets/images/fashion2.jpg',
-        'assets/images/fashion1.jpg',
-        'assets/images/fashion4.jpg',
-      ],
+      'images': ['assets/images/fashion2.jpg'],
       'colors': [
         {'name': 'Black', 'hex': '#1A1A1A'},
         {'name': 'Navy', 'hex': '#2C3E50'},
@@ -63,10 +59,7 @@ class ProductCatalog {
       'price': '\$49',
       'rating': 4.3,
       'reviews': 97,
-      'images': [
-        'assets/images/fashion3.jpg',
-        'assets/images/fashion1.jpg',
-      ],
+      'images': ['assets/images/fashion3.jpg'],
       'colors': [
         {'name': 'White', 'hex': '#FFFFFF'},
         {'name': 'Coral', 'hex': '#E8A87C'},
@@ -86,11 +79,7 @@ class ProductCatalog {
       'price': '\$29.99',
       'rating': 4.5,
       'reviews': 156,
-      'images': [
-        'assets/images/fashion1.jpg',
-        'assets/images/fashion3.jpg',
-        'assets/images/fashion4.jpg',
-      ],
+      'images': ['assets/images/fashion1.jpg'],
       'colors': _defaultColors,
       'sizes': _defaultSizes,
       'modelHeight': "5'7\"",
@@ -106,11 +95,7 @@ class ProductCatalog {
       'price': '\$39.99',
       'rating': 4.7,
       'reviews': 203,
-      'images': [
-        'assets/images/fashion2.jpg',
-        'assets/images/fashion1.jpg',
-        'assets/images/fashion5.jpg',
-      ],
+      'images': ['assets/images/fashion2.jpg'],
       'colors': _defaultColors,
       'sizes': _defaultSizes,
       'modelHeight': "5'8\"",
@@ -126,11 +111,7 @@ class ProductCatalog {
       'price': '\$25.00',
       'rating': 4.2,
       'reviews': 88,
-      'images': [
-        'assets/images/fashion3.jpg',
-        'assets/images/fashion2.jpg',
-        'assets/images/fashion4.jpg',
-      ],
+      'images': ['assets/images/fashion3.jpg'],
       'colors': [
         {'name': 'White', 'hex': '#FFFFFF'},
         {'name': 'Light Blue', 'hex': '#B8D4E3'},
@@ -150,11 +131,7 @@ class ProductCatalog {
       'price': '\$19.99',
       'rating': 4.4,
       'reviews': 142,
-      'images': [
-        'assets/images/fashion4.jpg',
-        'assets/images/fashion2.jpg',
-        'assets/images/fashion1.jpg',
-      ],
+      'images': ['assets/images/fashion4.jpg'],
       'colors': [
         {'name': 'Black', 'hex': '#1A1A1A'},
         {'name': 'Denim', 'hex': '#4A6FA5'},
@@ -174,11 +151,7 @@ class ProductCatalog {
       'price': '\$120.00',
       'rating': 4.9,
       'reviews': 312,
-      'images': [
-        'assets/images/fashion5.jpg',
-        'assets/images/fashion4.jpg',
-        'assets/images/fashion6.jpg',
-      ],
+      'images': ['assets/images/fashion5.jpg'],
       'colors': [
         {'name': 'Tan', 'hex': '#C4A882'},
         {'name': 'Black', 'hex': '#1A1A1A'},
@@ -198,7 +171,7 @@ class ProductCatalog {
       'price': '\$59',
       'rating': 4.5,
       'reviews': 87,
-      'images': ['assets/tops/top1.jpg', 'assets/tops/top2.jpg'],
+      'images': ['assets/images/top1.webp'],
       'colors': _defaultColors,
       'sizes': _defaultSizes,
       'modelHeight': "5'8\"",
@@ -214,7 +187,7 @@ class ProductCatalog {
       'price': '\$39',
       'rating': 4.2,
       'reviews': 64,
-      'images': ['assets/tops/top2.jpg', 'assets/tops/top3.jpg'],
+      'images': ['assets/images/top2.jpg'],
       'colors': [
         {'name': 'White', 'hex': '#FFFFFF'},
         {'name': 'Black', 'hex': '#1A1A1A'},
@@ -234,7 +207,7 @@ class ProductCatalog {
       'price': '\$69',
       'rating': 4.8,
       'reviews': 203,
-      'images': ['assets/tops/top3.jpg', 'assets/tops/top1.jpg'],
+      'images': ['assets/images/top3.webp'],
       'colors': _defaultColors,
       'sizes': _defaultSizes,
       'modelHeight': "5'7\"",
@@ -253,11 +226,7 @@ class ProductCatalog {
       'oldPrice': '\$99',
       'rating': 4.7,
       'reviews': 156,
-      'images': [
-        'assets/images/dress1.jpg',
-        'assets/images/dress2.png',
-        'assets/images/dress3.jpg',
-      ],
+      'images': ['assets/images/dress1.jpg'],
       'colors': _defaultColors,
       'sizes': _defaultSizes,
       'modelHeight': "5'7\"",
@@ -274,11 +243,7 @@ class ProductCatalog {
       'oldPrice': '\$129',
       'rating': 4.6,
       'reviews': 134,
-      'images': [
-        'assets/images/dress2.png',
-        'assets/images/dress3.png',
-        'assets/images/dress1.jpg',
-      ],
+      'images': ['assets/images/dress2.webp'],
       'colors': [
         {'name': 'Black', 'hex': '#1A1A1A'},
         {'name': 'Navy', 'hex': '#2C3E50'},
@@ -298,11 +263,7 @@ class ProductCatalog {
       'price': '\$59',
       'rating': 4.4,
       'reviews': 98,
-      'images': [
-        'assets/images/dress3.png',
-        'assets/images/dress1.jpg',
-        'assets/images/dress2.png',
-      ],
+      'images': ['assets/images/dress3.webp'],
       'colors': _defaultColors,
       'sizes': ['XS', 'S', 'M', 'L'],
       'modelHeight': "5'6\"",
@@ -318,11 +279,7 @@ class ProductCatalog {
       'price': '\$59',
       'rating': 4.4,
       'reviews': 98,
-      'images': [
-        'assets/images/dress4.jpg',
-        'assets/images/dress1.jpg',
-        'assets/images/dress2.png',
-      ],
+      'images': ['assets/images/dress4.jpg'],
       'colors': [
         {'name': 'Navy', 'hex': '#2C3E50'},
         {'name': 'Black', 'hex': '#1A1A1A'},
@@ -342,11 +299,7 @@ class ProductCatalog {
       'price': '\$59',
       'rating': 4.4,
       'reviews': 98,
-      'images': [
-        'assets/images/dress7.jpg',
-        'assets/images/dress5.jpg',
-        'assets/images/dress3.png',
-      ],
+      'images': ['assets/images/dress7.jpg'],
       'colors': [
         {'name': 'Yellow', 'hex': '#F4D03F'},
         {'name': 'White', 'hex': '#FFFFFF'},
@@ -366,11 +319,7 @@ class ProductCatalog {
       'price': '\$59',
       'rating': 4.4,
       'reviews': 98,
-      'images': [
-        'assets/images/dress8.jpg',
-        'assets/images/dress6.jpg',
-        'assets/images/dress2.png',
-      ],
+      'images': ['assets/images/dress8.jpg'],
       'colors': [
         {'name': 'Pink', 'hex': '#F4C2C2'},
         {'name': 'White', 'hex': '#FFFFFF'},
@@ -393,11 +342,7 @@ class ProductCatalog {
       'oldPrice': '\$79',
       'rating': 4.5,
       'reviews': 87,
-      'images': [
-        'assets/images/top1.webp',
-        'assets/images/top1.png',
-        'assets/images/top2.jpg',
-      ],
+      'images': ['assets/images/top1.webp'],
       'colors': _defaultColors,
       'sizes': _defaultSizes,
       'modelHeight': "5'8\"",
@@ -413,11 +358,7 @@ class ProductCatalog {
       'price': '\$39',
       'rating': 4.2,
       'reviews': 64,
-      'images': [
-        'assets/images/top2.jpg',
-        'assets/images/top2.png',
-        'assets/images/top1.webp',
-      ],
+      'images': ['assets/images/top2.jpg'],
       'colors': [
         {'name': 'White', 'hex': '#FFFFFF'},
         {'name': 'Black', 'hex': '#1A1A1A'},
@@ -438,11 +379,7 @@ class ProductCatalog {
       'oldPrice': '\$89',
       'rating': 4.8,
       'reviews': 203,
-      'images': [
-        'assets/images/top3.webp',
-        'assets/images/top3.png',
-        'assets/images/top2.jpg',
-      ],
+      'images': ['assets/images/top3.webp'],
       'colors': _defaultColors,
       'sizes': _defaultSizes,
       'modelHeight': "5'7\"",
@@ -458,11 +395,7 @@ class ProductCatalog {
       'price': '\$59',
       'rating': 4.5,
       'reviews': 87,
-      'images': [
-        'assets/images/top6.jpg',
-        'assets/images/top4.webp',
-        'assets/images/top2.jpg',
-      ],
+      'images': ['assets/images/top6.jpg'],
       'colors': _defaultColors,
       'sizes': _defaultSizes,
       'modelHeight': "5'8\"",
@@ -478,11 +411,7 @@ class ProductCatalog {
       'price': '\$39',
       'rating': 4.2,
       'reviews': 64,
-      'images': [
-        'assets/images/top4.webp',
-        'assets/images/top5.jpg',
-        'assets/images/top2.jpg',
-      ],
+      'images': ['assets/images/top4.webp'],
       'colors': [
         {'name': 'White', 'hex': '#FFFFFF'},
         {'name': 'Black', 'hex': '#1A1A1A'},
@@ -502,11 +431,7 @@ class ProductCatalog {
       'price': '\$69',
       'rating': 4.8,
       'reviews': 203,
-      'images': [
-        'assets/images/top7.jpg',
-        'assets/images/top3.webp',
-        'assets/images/top3.png',
-      ],
+      'images': ['assets/images/top7.jpg'],
       'colors': _defaultColors,
       'sizes': _defaultSizes,
       'modelHeight': "5'7\"",
@@ -524,11 +449,7 @@ class ProductCatalog {
       'price': '\$49',
       'rating': 4.5,
       'reviews': 87,
-      'images': [
-        'assets/images/skirt1.webp',
-        'assets/images/style2.png',
-        'assets/images/style3.png',
-      ],
+      'images': ['assets/images/skirt1.webp'],
       'colors': [
         {'name': 'Black', 'hex': '#1A1A1A'},
         {'name': 'Navy', 'hex': '#2C3E50'},
@@ -548,11 +469,7 @@ class ProductCatalog {
       'price': '\$59',
       'rating': 4.3,
       'reviews': 72,
-      'images': [
-        'assets/images/skirt2.jpg',
-        'assets/images/skirt3.jpg',
-        'assets/images/style1.png',
-      ],
+      'images': ['assets/images/skirt2.jpg'],
       'colors': _defaultColors,
       'sizes': _defaultSizes,
       'modelHeight': "5'8\"",
@@ -568,11 +485,7 @@ class ProductCatalog {
       'price': '\$44',
       'rating': 4.6,
       'reviews': 115,
-      'images': [
-        'assets/images/skirt3.jpg',
-        'assets/images/style1.png',
-        'assets/images/style2.png',
-      ],
+      'images': ['assets/images/skirt3.jpg'],
       'colors': [
         {'name': 'Beige', 'hex': '#D4C5B9'},
         {'name': 'Olive', 'hex': '#6B8E6B'},
@@ -592,11 +505,7 @@ class ProductCatalog {
       'price': '\$49',
       'rating': 4.5,
       'reviews': 87,
-      'images': [
-        'assets/images/skirt4.jpg',
-        'assets/images/skirt1.webp',
-        'assets/images/skirt2.jpg',
-      ],
+      'images': ['assets/images/skirt4.jpg'],
       'colors': [
         {'name': 'Black', 'hex': '#1A1A1A'},
         {'name': 'Navy', 'hex': '#2C3E50'},
@@ -616,11 +525,7 @@ class ProductCatalog {
       'price': '\$59',
       'rating': 4.3,
       'reviews': 72,
-      'images': [
-        'assets/images/skirt5.jpg',
-        'assets/images/skirt4.jpg',
-        'assets/images/skirt6.webp',
-      ],
+      'images': ['assets/images/skirt5.jpg'],
       'colors': _defaultColors,
       'sizes': _defaultSizes,
       'modelHeight': "5'8\"",
@@ -636,11 +541,7 @@ class ProductCatalog {
       'price': '\$44',
       'rating': 4.6,
       'reviews': 115,
-      'images': [
-        'assets/images/skirt6.webp',
-        'assets/images/skirt3.jpg',
-        'assets/images/skirt5.jpg',
-      ],
+      'images': ['assets/images/skirt6.webp'],
       'colors': [
         {'name': 'Beige', 'hex': '#D4C5B9'},
         {'name': 'Olive', 'hex': '#6B8E6B'},
@@ -662,11 +563,7 @@ class ProductCatalog {
       'price': '\$89',
       'rating': 4.7,
       'reviews': 178,
-      'images': [
-        'assets/images/pant1.jpg',
-        'assets/images/pant2.jpg',
-        'assets/images/pant3.webp',
-      ],
+      'images': ['assets/images/pant1.jpg'],
       'colors': _defaultColors,
       'sizes': ['XS', 'S', 'M', 'L', 'XL'],
       'modelHeight': "5'8\"",
@@ -682,11 +579,7 @@ class ProductCatalog {
       'price': '\$79',
       'rating': 4.5,
       'reviews': 143,
-      'images': [
-        'assets/images/pant2.jpg',
-        'assets/images/pant3.webp',
-        'assets/images/pant1.jpg',
-      ],
+      'images': ['assets/images/pant2.jpg'],
       'colors': [
         {'name': 'Pink', 'hex': '#F4C2C2'},
         {'name': 'White', 'hex': '#FFFFFF'},
@@ -706,11 +599,7 @@ class ProductCatalog {
       'price': '\$99',
       'rating': 4.8,
       'reviews': 96,
-      'images': [
-        'assets/images/pant3.webp',
-        'assets/images/pant1.jpg',
-        'assets/images/pant2.jpg',
-      ],
+      'images': ['assets/images/pant3.webp'],
       'colors': [
         {'name': 'Denim Blue', 'hex': '#4A6FA5'},
         {'name': 'Black', 'hex': '#1A1A1A'},
@@ -730,11 +619,7 @@ class ProductCatalog {
       'price': '\$89',
       'rating': 4.7,
       'reviews': 178,
-      'images': [
-        'assets/images/pant4.jpg',
-        'assets/images/pant1.jpg',
-        'assets/images/pant2.jpg',
-      ],
+      'images': ['assets/images/pant4.jpg'],
       'colors': _defaultColors,
       'sizes': ['XS', 'S', 'M', 'L', 'XL'],
       'modelHeight': "5'8\"",
@@ -750,11 +635,7 @@ class ProductCatalog {
       'price': '\$79',
       'rating': 4.5,
       'reviews': 143,
-      'images': [
-        'assets/images/pant5.webp',
-        'assets/images/pant2.jpg',
-        'assets/images/pant4.jpg',
-      ],
+      'images': ['assets/images/pant5.webp'],
       'colors': [
         {'name': 'Denim Blue', 'hex': '#4A6FA5'},
         {'name': 'Black', 'hex': '#1A1A1A'},
@@ -774,11 +655,7 @@ class ProductCatalog {
       'price': '\$99',
       'rating': 4.8,
       'reviews': 96,
-      'images': [
-        'assets/images/pant6.jpg',
-        'assets/images/pant2.jpg',
-        'assets/images/pant1.jpg',
-      ],
+      'images': ['assets/images/pant6.jpg'],
       'colors': [
         {'name': 'Pink', 'hex': '#F4C2C2'},
         {'name': 'Black', 'hex': '#1A1A1A'},
@@ -801,11 +678,7 @@ class ProductCatalog {
       'oldPrice': '\$119',
       'rating': 4.7,
       'reviews': 178,
-      'images': [
-        'assets/images/bag1.png',
-        'assets/images/bag2.png',
-        'assets/images/bag3.png',
-      ],
+      'images': ['assets/images/bag1.png'],
       'colors': [
         {'name': 'Tan', 'hex': '#C4A882'},
         {'name': 'Black', 'hex': '#1A1A1A'},
@@ -825,11 +698,7 @@ class ProductCatalog {
       'price': '\$69',
       'rating': 4.5,
       'reviews': 143,
-      'images': [
-        'assets/images/bag2.png',
-        'assets/images/bag3.png',
-        'assets/images/bag1.png',
-      ],
+      'images': ['assets/images/bag2.png'],
       'colors': _defaultColors,
       'sizes': ['One Size'],
       'modelHeight': "—",
@@ -846,11 +715,7 @@ class ProductCatalog {
       'oldPrice': '\$75',
       'rating': 4.8,
       'reviews': 96,
-      'images': [
-        'assets/images/bag3.png',
-        'assets/images/bag1.png',
-        'assets/images/bag2.png',
-      ],
+      'images': ['assets/images/bag3.png'],
       'colors': [
         {'name': 'Black', 'hex': '#1A1A1A'},
         {'name': 'Gold', 'hex': '#D4AF37'},
@@ -968,11 +833,28 @@ class ProductCatalog {
     return Map.from(_products);
   }
 
-  static Map<String, dynamic> getById(String productId) {
-    final product = _products[productId];
-    if (product == null) {
-      return _products['product_001']!;
+  /// Home page products that have no entry of their own above.
+  static Map<String, dynamic>? _fromHomePage(String productId) {
+    for (final p in [...ProductData.products, ...ProductGridData.products]) {
+      if (p.id != productId) continue;
+      return {
+        'id': p.id,
+        'name': p.name,
+        'price': p.price,
+        'rating': p.rating,
+        'reviews': p.reviewCount,
+        'images': p.allImages,
+        'colors': _defaultColors,
+        'sizes': p.name.contains('Bag') ? const ['One Size'] : _defaultSizes,
+      };
     }
+    return null;
+  }
+
+  static Map<String, dynamic> getById(String productId) {
+    final product = _products[productId] ??
+        _fromHomePage(productId) ??
+        _products['product_001']!;
 
     return {
       ...product,
@@ -980,5 +862,11 @@ class ProductCatalog {
           _relatedItems.where((item) => item.id != productId).take(3).toList(),
       'customerReviews': getReviewsForProduct(productId),
     };
+  }
+
+  /// The size picked before the customer chooses one.
+  static String defaultSize(String productId) {
+    final sizes = List<String>.from(getById(productId)['sizes']);
+    return sizes.contains('M') ? 'M' : sizes.first;
   }
 }

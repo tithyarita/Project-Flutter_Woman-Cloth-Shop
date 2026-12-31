@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class ColorSwatches extends StatefulWidget {
@@ -20,8 +21,8 @@ class ColorSwatches extends StatefulWidget {
 class _ColorSwatchesState extends State<ColorSwatches> {
   late String _selectedColor;
 
-  static const Color accent = Color(0xFFC5A081);
-  static const Color darkText = Color(0xFF2D2926);
+  static const Color accent = AppColors.accent;
+  static const Color darkText = AppColors.text;
 
   @override
   void initState() {
@@ -49,8 +50,8 @@ class _ColorSwatchesState extends State<ColorSwatches> {
           children: [
             Text(
               'Color',
-              style: GoogleFonts.comfortaa(
-                fontSize: 14,
+              style: GoogleFonts.inter(
+                fontSize: AppText.body,
                 fontWeight: FontWeight.w700,
                 color: darkText,
               ),
@@ -64,8 +65,8 @@ class _ColorSwatchesState extends State<ColorSwatches> {
               ),
               child: Text(
                 _selectedColor,
-                style: GoogleFonts.comfortaa(
-                  fontSize: 11,
+                style: GoogleFonts.inter(
+                  fontSize: AppText.caption,
                   color: accent,
                   fontWeight: FontWeight.w600,
                 ),
@@ -104,7 +105,7 @@ class _ColorSwatchesState extends State<ColorSwatches> {
                           shape: BoxShape.circle,
                           color: _hexToColor(colorHex),
                           border: Border.all(
-                            color: isSelected ? accent : Colors.grey[300]!,
+                            color: isSelected ? accent : AppColors.border,
                             width: isSelected ? 3 : 1.5,
                           ),
                           boxShadow: isSelected

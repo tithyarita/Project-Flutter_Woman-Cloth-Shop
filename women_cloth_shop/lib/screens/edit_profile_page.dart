@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:image_picker/image_picker.dart';
@@ -27,10 +28,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
   bool _isLoading = false;
   bool _showPasswordFields = false;
 
-  static const Color accent = Color(0xFFC5A081);
-  static const Color darkText = Color(0xFF2D2926);
-  static const Color mutedText = Color(0xFFA89890);
-  static const Color fieldBg = Color(0xFFF8F4F0);
+  static const Color accent = AppColors.accent;
+  static const Color darkText = AppColors.text;
+  static const Color mutedText = AppColors.textMuted;
+  static const Color fieldBg = AppColors.surfaceMuted;
 
   @override
   void initState() {
@@ -118,9 +119,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: Colors.green.shade400,
+        backgroundColor: AppColors.success,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.medium)),
       ),
     );
   }
@@ -130,21 +131,21 @@ class _EditProfilePageState extends State<EditProfilePage> {
     final email = _user?.email ?? 'No email';
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F7F2),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF9F7F2),
+        backgroundColor: AppColors.background,
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, color: Colors.black54),
+          icon: const Icon(Icons.arrow_back_ios, color: AppColors.textMuted),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'Edit Profile',
-          style: GoogleFonts.comfortaa(
+          style: GoogleFonts.inter(
             color: darkText,
             fontWeight: FontWeight.bold,
-            fontSize: 18,
+            fontSize: AppText.title,
           ),
         ),
       ),
@@ -216,8 +217,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
             const SizedBox(height: 8),
             Text(
               'Tap to change photo',
-              style: GoogleFonts.comfortaa(
-                fontSize: 11,
+              style: GoogleFonts.inter(
+                fontSize: AppText.caption,
                 color: mutedText,
               ),
             ),
@@ -229,7 +230,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(22),
+                borderRadius: BorderRadius.circular(AppRadius.large),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withOpacity(0.05),
@@ -263,7 +264,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     ),
                     decoration: BoxDecoration(
                       color: fieldBg,
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(AppRadius.medium),
                     ),
                     child: Row(
                       children: [
@@ -271,8 +272,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         const SizedBox(width: 12),
                         Text(
                           email,
-                          style: GoogleFonts.comfortaa(
-                            fontSize: 14,
+                          style: GoogleFonts.inter(
+                            fontSize: AppText.body,
                             color: mutedText,
                           ),
                         ),
@@ -303,8 +304,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
                           _showPasswordFields
                               ? 'Cancel password change'
                               : 'Change Password',
-                          style: GoogleFonts.comfortaa(
-                            fontSize: 13,
+                          style: GoogleFonts.inter(
+                            fontSize: AppText.body,
                             color: accent,
                             fontWeight: FontWeight.w600,
                           ),
@@ -343,9 +344,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         foregroundColor: Colors.white,
                         elevation: 0,
                         disabledBackgroundColor: accent.withOpacity(0.4),
-                        disabledForegroundColor: Colors.white60,
+                        disabledForegroundColor: AppColors.textMuted,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(AppRadius.medium),
                         ),
                       ),
                       child: _isLoading
@@ -359,8 +360,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
                             )
                           : Text(
                               'Save Changes',
-                              style: GoogleFonts.comfortaa(
-                                fontSize: 15,
+                              style: GoogleFonts.inter(
+                                fontSize: AppText.title,
                                 fontWeight: FontWeight.w600,
                                 letterSpacing: 0.5,
                               ),
@@ -379,8 +380,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
   Widget _buildLabel(String text) {
     return Text(
       text,
-      style: GoogleFonts.comfortaa(
-        fontSize: 13,
+      style: GoogleFonts.inter(
+        fontSize: AppText.body,
         fontWeight: FontWeight.w600,
         color: darkText,
       ),
@@ -396,15 +397,15 @@ class _EditProfilePageState extends State<EditProfilePage> {
     return TextField(
       controller: controller,
       obscureText: obscure,
-      style: GoogleFonts.comfortaa(
-        fontSize: 14,
+      style: GoogleFonts.inter(
+        fontSize: AppText.body,
         color: darkText,
       ),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: GoogleFonts.comfortaa(
-          fontSize: 14,
-          color: mutedText.withOpacity(0.6),
+        hintStyle: GoogleFonts.inter(
+          fontSize: AppText.body,
+          color: mutedText,
         ),
         prefixIcon: Icon(icon, color: accent, size: 20),
         filled: true,
@@ -414,11 +415,11 @@ class _EditProfilePageState extends State<EditProfilePage> {
           vertical: 16,
         ),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AppRadius.medium),
           borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AppRadius.medium),
           borderSide: BorderSide(color: accent.withOpacity(0.5), width: 1.5),
         ),
       ),

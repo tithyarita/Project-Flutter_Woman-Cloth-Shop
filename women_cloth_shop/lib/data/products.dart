@@ -3,7 +3,7 @@ import '../models/product.dart';
 class ProductData {
   static const List<Product> products = [
     Product(
-      id: 'product_001',
+      id: 'product_021',
       image: 'assets/images/fashion4.jpg',
       name: 'Silk Blouse',
       price: '\$59',
@@ -27,7 +27,7 @@ class ProductData {
       reviewCount: 97,
     ),
      Product(
-      id: 'product_001',
+      id: 'product_022',
       image: 'assets/images/fashion5.jpg',
       name: 'Silk Blouse',
       price: '\$59',
@@ -35,7 +35,7 @@ class ProductData {
       reviewCount: 234,
     ),
     Product(
-      id: 'product_002',
+      id: 'product_023',
       image: 'assets/images/fashion6.jpg',
       name: 'Elegant Dress',
       price: '\$79',

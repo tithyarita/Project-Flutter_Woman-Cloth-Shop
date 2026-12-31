@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class ShippingAddressForm extends StatelessWidget {
@@ -20,27 +21,27 @@ class ShippingAddressForm extends StatelessWidget {
     required this.onPickLocation,
   });
 
-  static const Color darkText = Color(0xFF2D2926);
+  static const Color darkText = AppColors.text;
 
   InputDecoration _style(String label, IconData icon, {String? hint}) {
     return InputDecoration(
-      prefixIcon: Icon(icon, size: 18, color: Colors.grey.shade600),
+      prefixIcon: Icon(icon, size: 18, color: AppColors.textMuted),
       labelText: label,
       hintText: hint,
-      labelStyle: GoogleFonts.comfortaa(fontSize: 13),
-      hintStyle: GoogleFonts.comfortaa(
-        fontSize: 12,
-        color: Colors.grey.shade400,
+      labelStyle: GoogleFonts.inter(fontSize: AppText.body),
+      hintStyle: GoogleFonts.inter(
+        fontSize: AppText.body,
+        color: AppColors.textMuted,
       ),
       filled: true,
-      fillColor: Colors.grey.shade50,
+      fillColor: AppColors.surfaceMuted,
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: Colors.grey.shade200),
+        borderRadius: BorderRadius.circular(AppRadius.medium),
+        borderSide: BorderSide(color: AppColors.surfaceMuted),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Color(0xFFC5A081)),
+        borderRadius: BorderRadius.circular(AppRadius.medium),
+        borderSide: const BorderSide(color: AppColors.accent),
       ),
       contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
     );
@@ -51,8 +52,8 @@ class ShippingAddressForm extends StatelessWidget {
       padding: const EdgeInsets.only(top: 18, bottom: 10),
       child: Text(
         text,
-        style: GoogleFonts.comfortaa(
-          fontSize: 14,
+        style: GoogleFonts.inter(
+          fontSize: AppText.body,
           fontWeight: FontWeight.w700,
           color: darkText,
           letterSpacing: 0.5,
@@ -67,7 +68,7 @@ class ShippingAddressForm extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppRadius.medium),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.04),
@@ -81,8 +82,8 @@ class ShippingAddressForm extends StatelessWidget {
         children: [
           Text(
             'Shipping Address',
-            style: GoogleFonts.comfortaa(
-              fontSize: 18,
+            style: GoogleFonts.inter(
+              fontSize: AppText.title,
               fontWeight: FontWeight.w700,
               color: darkText,
             ),
@@ -96,7 +97,7 @@ class ShippingAddressForm extends StatelessWidget {
                 child: TextFormField(
                   controller: firstNameCtrl,
                   decoration: _style('First Name', Icons.person_outline),
-                  style: GoogleFonts.comfortaa(fontSize: 13),
+                  style: GoogleFonts.inter(fontSize: AppText.body),
                 ),
               ),
               const SizedBox(width: 10),
@@ -104,7 +105,7 @@ class ShippingAddressForm extends StatelessWidget {
                 child: TextFormField(
                   controller: lastNameCtrl,
                   decoration: _style('Last Name', Icons.person),
-                  style: GoogleFonts.comfortaa(fontSize: 13),
+                  style: GoogleFonts.inter(fontSize: AppText.body),
                 ),
               ),
             ],
@@ -117,7 +118,7 @@ class ShippingAddressForm extends StatelessWidget {
             keyboardType: TextInputType.phone,
             decoration:
                 _style('Phone Number', Icons.phone_outlined, hint: '+855...'),
-            style: GoogleFonts.comfortaa(fontSize: 13),
+            style: GoogleFonts.inter(fontSize: AppText.body),
           ),
 
           // ================= ADDRESS =================
@@ -129,7 +130,7 @@ class ShippingAddressForm extends StatelessWidget {
               Icons.home_outlined,
               hint: 'House 12, Street 271',
             ),
-            style: GoogleFonts.comfortaa(fontSize: 13),
+            style: GoogleFonts.inter(fontSize: AppText.body),
           ),
 
           const SizedBox(height: 10),
@@ -137,7 +138,7 @@ class ShippingAddressForm extends StatelessWidget {
           TextFormField(
             controller: provinceCtrl,
             decoration: _style('City / Province', Icons.location_city),
-            style: GoogleFonts.comfortaa(fontSize: 13),
+            style: GoogleFonts.inter(fontSize: AppText.body),
           ),
 
           // ================= LOCATION CHIP =================
@@ -146,18 +147,18 @@ class ShippingAddressForm extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: InkWell(
               onTap: onPickLocation,
-              borderRadius: BorderRadius.circular(30),
+              borderRadius: BorderRadius.circular(AppRadius.large),
               child: Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFFC5A081), Color(0xFF8C6A58)],
+                    colors: [AppColors.accent, AppColors.accent],
                   ),
-                  borderRadius: BorderRadius.circular(30),
+                  borderRadius: BorderRadius.circular(AppRadius.large),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFFC5A081).withOpacity(0.3),
+                      color: AppColors.accent.withOpacity(0.3),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     )
@@ -171,8 +172,8 @@ class ShippingAddressForm extends StatelessWidget {
                     const SizedBox(width: 6),
                     Text(
                       "Pick Location",
-                      style: GoogleFonts.comfortaa(
-                        fontSize: 12,
+                      style: GoogleFonts.inter(
+                        fontSize: AppText.body,
                         fontWeight: FontWeight.w700,
                         color: Colors.white,
                       ),

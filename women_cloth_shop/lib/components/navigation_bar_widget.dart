@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class NavigationBarWidget extends StatelessWidget {
@@ -6,8 +7,8 @@ class NavigationBarWidget extends StatelessWidget {
 
   const NavigationBarWidget({super.key, this.onMenuTap});
 
-  static const Color darkText = Color(0xFF2D2926);
-  static const Color accent = Color(0xFFC5A081);
+  static const Color darkText = AppColors.text;
+  static const Color accent = AppColors.accent;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +24,7 @@ class NavigationBarWidget extends StatelessWidget {
               width: 40,
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadius.medium),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withOpacity(0.04),
@@ -51,7 +52,7 @@ class NavigationBarWidget extends StatelessWidget {
                   Text(
                     "NEARY",
                     style: GoogleFonts.comfortaa(
-                      fontSize: 22,
+                      fontSize: AppText.heading,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 4,
                       color: darkText,
@@ -60,10 +61,10 @@ class NavigationBarWidget extends StatelessWidget {
                   ),
                   Text(
                     "FASHION",
-                    style: GoogleFonts.comfortaa(
-                      fontSize: 8,
+                    style: GoogleFonts.inter(
+                      fontSize: AppText.caption,
                       letterSpacing: 5,
-                      color: Colors.black38,
+                      color: AppColors.textMuted,
                       fontWeight: FontWeight.w500,
                     ),
                   ),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'app_image.dart';
 import '../data/product_catalog.dart';
 import '../screens/product_detail_page.dart';
 import '../screens/search_results_page.dart';
@@ -17,8 +19,8 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
   List<MapEntry<String, Map<String, dynamic>>> _suggestions = [];
   bool _show = false;
 
-  static const Color accent = Color(0xFFC5A081);
-  static const Color darkText = Color(0xFF2D2926);
+  static const Color accent = AppColors.accent;
+  static const Color darkText = AppColors.text;
 
   void _search(String query) {
     if (query.trim().isEmpty) {
@@ -70,7 +72,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
       Container(
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(15),
+          borderRadius: BorderRadius.circular(AppRadius.medium),
           boxShadow: const [
             BoxShadow(
                 color: Colors.black12, blurRadius: 10, offset: Offset(0, 5))
@@ -98,12 +100,12 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
               },
             ),
             hintText: "Search collections...",
-            hintStyle: GoogleFonts.comfortaa(fontSize: 13, color: Colors.grey),
+            hintStyle: GoogleFonts.inter(fontSize: AppText.body, color: AppColors.textMuted),
             border: InputBorder.none,
             contentPadding: const EdgeInsets.symmetric(vertical: 15),
             suffixIcon: _controller.text.isNotEmpty
                 ? IconButton(
-                    icon: const Icon(Icons.close, size: 18, color: Colors.grey),
+                    icon: const Icon(Icons.close, size: 18, color: AppColors.textMuted),
                     onPressed: () {
                       _controller.clear();
                       _focusNode.unfocus();
@@ -114,7 +116,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
                     })
                 : null,
           ),
-          style: GoogleFonts.comfortaa(fontSize: 13),
+          style: GoogleFonts.inter(fontSize: AppText.body),
         ),
       ),
       if (_show)
@@ -122,7 +124,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
           margin: const EdgeInsets.only(top: 4),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(15),
+            borderRadius: BorderRadius.circular(AppRadius.medium),
             boxShadow: [
               BoxShadow(
                   color: Colors.black.withValues(alpha: 0.08),
@@ -149,29 +151,23 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
                   return ListTile(
                     onTap: () => _go(e.key),
                     leading: ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: Image.asset(
+                      borderRadius: BorderRadius.circular(AppRadius.small),
+                      child: AppImage(
                         image,
+                        decodeWidth: 100,
                         width: 44,
                         height: 56,
                         fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) => Container(
-                          width: 44,
-                          height: 56,
-                          color: Colors.grey[200],
-                          child: const Icon(Icons.image,
-                              size: 24, color: Colors.grey),
-                        ),
                       ),
                     ),
                     title: Text(name,
-                        style: GoogleFonts.comfortaa(
-                            fontSize: 13,
+                        style: GoogleFonts.inter(
+                            fontSize: AppText.body,
                             fontWeight: FontWeight.w600,
                             color: darkText)),
                     trailing: Text(price,
-                        style: GoogleFonts.comfortaa(
-                            fontSize: 13,
+                        style: GoogleFonts.inter(
+                            fontSize: AppText.body,
                             fontWeight: FontWeight.bold,
                             color: accent)),
                   );
@@ -196,8 +192,8 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
                               builder: (_) => SearchResultsPage(query: q)));
                     },
                     child: Text('View all ${_suggestions.length} results',
-                        style: GoogleFonts.comfortaa(
-                            fontSize: 12,
+                        style: GoogleFonts.inter(
+                            fontSize: AppText.body,
                             fontWeight: FontWeight.w600,
                             color: accent)),
                   ),

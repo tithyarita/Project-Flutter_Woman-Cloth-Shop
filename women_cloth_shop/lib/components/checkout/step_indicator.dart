@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class StepIndicator extends StatelessWidget {
@@ -38,16 +39,16 @@ class StepIndicator extends StatelessWidget {
             shape: BoxShape.circle,
             gradient: active
                 ? const LinearGradient(
-                    colors: [Color(0xFFC5A081), Color(0xFF8C6A58)],
+                    colors: [AppColors.accent, AppColors.accent],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   )
                 : null,
-            color: active ? null : Colors.grey.shade300,
+            color: active ? null : AppColors.border,
             boxShadow: current
                 ? [
                     BoxShadow(
-                      color: const Color(0xFFC5A081).withOpacity(0.4),
+                      color: AppColors.accent.withOpacity(0.4),
                       blurRadius: 12,
                       offset: const Offset(0, 4),
                     )
@@ -57,10 +58,10 @@ class StepIndicator extends StatelessWidget {
           child: Center(
             child: Text(
               step.toString(),
-              style: GoogleFonts.comfortaa(
-                color: active ? Colors.white : Colors.grey[600],
+              style: GoogleFonts.inter(
+                color: active ? Colors.white : AppColors.textMuted,
                 fontWeight: FontWeight.w700,
-                fontSize: 13,
+                fontSize: AppText.body,
               ),
             ),
           ),
@@ -68,10 +69,10 @@ class StepIndicator extends StatelessWidget {
         const SizedBox(height: 6),
         AnimatedDefaultTextStyle(
           duration: const Duration(milliseconds: 300),
-          style: GoogleFonts.comfortaa(
-            fontSize: current ? 13 : 12,
+          style: GoogleFonts.inter(
+            fontSize: current ? AppText.body : AppText.body,
             fontWeight: current ? FontWeight.w700 : FontWeight.w500,
-            color: active ? Colors.black : Colors.grey,
+            color: active ? Colors.black : AppColors.textMuted,
           ),
           child: Text(label),
         ),
@@ -88,13 +89,13 @@ class StepIndicator extends StatelessWidget {
         margin: const EdgeInsets.symmetric(horizontal: 6),
         height: active ? 3 : 2,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(AppRadius.small),
           gradient: active
               ? const LinearGradient(
-                  colors: [Color(0xFFC5A081), Color(0xFF8C6A58)],
+                  colors: [AppColors.accent, AppColors.accent],
                 )
               : null,
-          color: active ? null : Colors.grey.shade300,
+          color: active ? null : AppColors.border,
         ),
       ),
     );

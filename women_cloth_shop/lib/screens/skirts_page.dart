@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../models/product.dart';
-import '../components/product_card.dart';
+import '../components/product_grid.dart';
 import '../components/navigation_bar_widget.dart';
 import '../components/search_bar_widget.dart';
 import '../components/category_list_widget.dart';
@@ -26,56 +26,56 @@ class _SkirtsPageState extends State<SkirtsPage> {
     setState(() => _isMenuOpen = false);
   }
 
-  static const Color backgroundColor = Color(0xFFF9F7F2);
-  static const Color accent = Color(0xFFC5A081);
-  static const Color darkText = Color(0xFF2D2926);
+  static const Color backgroundColor = AppColors.background;
+  static const Color accent = AppColors.accent;
+  static const Color darkText = AppColors.text;
 
   List<Product> get allSkirts => const [
     Product(
       id: "product_skirt_001",
-      name: "Short Skirt",
+      name: "Pleated Mini Skirt",
       price: "\$49",
-      image: "../../assets/images/skirt1.webp",
+      image: "assets/images/skirt1.webp",
       rating: 4.5,
       reviewCount: 87,
     ),
     Product(
       id: "product_skirt_002",
-      name: "Short Skirt",
+      name: "A-Line Midi Skirt",
       price: "\$59",
-      image: "../../assets/images/skirt2.jpg",
+      image: "assets/images/skirt2.jpg",
       rating: 4.3,
       reviewCount: 72,
     ),
     Product(
       id: "product_skirt_003",
-      name: "Short Skirt",
+      name: "Wrap Skirt",
       price: "\$44",
-      image: "../../assets/images/skirt3.jpg",
+      image: "assets/images/skirt3.jpg",
       rating: 4.6,
       reviewCount: 115,
     ),
     Product(
       id: "product_skirt_004",
-      name: "long Skirt",
+      name: "Short Skirt",
       price: "\$49",
-      image: "../../assets/images/skirt4.jpg",
+      image: "assets/images/skirt4.jpg",
       rating: 4.5,
       reviewCount: 87,
     ),
     Product(
       id: "product_skirt_005",
-      name: "long Skirt",
+      name: "Long Skirt",
       price: "\$59",
-      image: "../../assets/images/skirt5.jpg",
+      image: "assets/images/skirt5.jpg",
       rating: 4.3,
       reviewCount: 72,
     ),
     Product(
       id: "product_skirt_006",
-      name: "long Skirt",
+      name: "Long Skirt",
       price: "\$44",
-      image: "../../assets/images/skirt6.webp",
+      image: "assets/images/skirt6.webp",
       rating: 4.6,
       reviewCount: 115,
     ),
@@ -98,7 +98,12 @@ class _SkirtsPageState extends State<SkirtsPage> {
         children: [
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              padding: EdgeInsets.fromLTRB(
+                pagePadding(context),
+                10,
+                pagePadding(context),
+                0,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -118,7 +123,7 @@ class _SkirtsPageState extends State<SkirtsPage> {
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
                           color: accent,
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(AppRadius.small),
                         ),
                         child: const SkirtIcon(
                           color: Colors.white,
@@ -132,16 +137,16 @@ class _SkirtsPageState extends State<SkirtsPage> {
                           Text(
                             "Skirts",
                             style: GoogleFonts.comfortaa(
-                              fontSize: 22,
+                              fontSize: AppText.heading,
                               fontWeight: FontWeight.bold,
                               color: darkText,
                             ),
                           ),
                           Text(
                             "${skirts.length} items",
-                            style: GoogleFonts.comfortaa(
-                              fontSize: 11,
-                              color: Colors.black45,
+                            style: GoogleFonts.inter(
+                              fontSize: AppText.caption,
+                              color: AppColors.textMuted,
                             ),
                           ),
                         ],
@@ -161,7 +166,7 @@ class _SkirtsPageState extends State<SkirtsPage> {
                           ),
                           decoration: BoxDecoration(
                             color: _priceFilter.isActive ? accent : Colors.white,
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(AppRadius.medium),
                             border: Border.all(
                               color: _priceFilter.isActive
                                   ? accent
@@ -178,8 +183,8 @@ class _SkirtsPageState extends State<SkirtsPage> {
                               const SizedBox(width: 6),
                               Text(
                                 _priceFilter.isActive ? "Filtered" : "Filter",
-                                style: GoogleFonts.comfortaa(
-                                  fontSize: 12,
+                                style: GoogleFonts.inter(
+                                  fontSize: AppText.body,
                                   fontWeight: FontWeight.w600,
                                   color: _priceFilter.isActive ? Colors.white : darkText,
                                 ),
@@ -199,22 +204,13 @@ class _SkirtsPageState extends State<SkirtsPage> {
                         ? Center(
                             child: Text(
                               "No products in this price range",
-                              style: GoogleFonts.comfortaa(
-                                fontSize: 14,
-                                color: Colors.black45,
+                              style: GoogleFonts.inter(
+                                fontSize: AppText.body,
+                                color: AppColors.textMuted,
                               ),
                             ),
                           )
-                        : MasonryGridView.count(
-                            crossAxisCount: 2,
-                            physics: const BouncingScrollPhysics(),
-                            mainAxisSpacing: 14,
-                            crossAxisSpacing: 14,
-                            itemCount: skirts.length,
-                            itemBuilder: (_, index) {
-                              return ProductCardWidget(product: skirts[index]);
-                            },
-                          ),
+                        : ProductGrid(products: skirts),
                   ),
                 ],
               ),

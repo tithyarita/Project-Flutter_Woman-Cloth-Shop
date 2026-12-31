@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../components/app_image.dart';
 
+import '../components/checkout/price_breakdown.dart';
 import '../components/glass_bottom_nav_widget.dart';
 import '../models/cart_store.dart';
 
@@ -12,35 +15,29 @@ class CartPage extends StatefulWidget {
 }
 
 class _CartPageState extends State<CartPage> {
-  static const Color accent = Color(0xFFC5A081);
-  static const Color darkText = Color(0xFF2D2926);
+  static const Color accent = AppColors.accent;
+  static const Color darkText = AppColors.text;
 
   void _removeItem(String id, String color, String size) {
     removeFromCart(id, color, size);
-    setState(() {});
-  }
-
-  double get subtotal {
-    double sum = 0;
-    for (final c in cart) {
-      final p =
-          double.tryParse(c.price.replaceAll(RegExp(r'[^0-9.]'), '')) ?? 0;
-      sum += p * c.quantity;
-    }
-    return sum;
   }
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: cartChanges,
+      builder: (context, _) => _buildPage(context),
+    );
+  }
+
+  Widget _buildPage(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0.5,
         iconTheme: const IconThemeData(color: darkText),
         title: Text(
           'Your Bag',
-          style: GoogleFonts.comfortaa(
-            fontSize: 18,
+          style: GoogleFonts.inter(
+            fontSize: AppText.title,
             fontWeight: FontWeight.w700,
             color: darkText,
           ),
@@ -57,9 +54,9 @@ class _CartPageState extends State<CartPage> {
                 child: Center(
                   child: Text(
                     'Your bag is empty.',
-                    style: GoogleFonts.comfortaa(
-                      fontSize: 14,
-                      color: Colors.black54,
+                    style: GoogleFonts.inter(
+                      fontSize: AppText.body,
+                      color: AppColors.textMuted,
                     ),
                   ),
                 ),
@@ -74,7 +71,7 @@ class _CartPageState extends State<CartPage> {
                     margin: const EdgeInsets.only(bottom: 12),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(AppRadius.medium),
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withValues(alpha: 0.05),
@@ -87,9 +84,10 @@ class _CartPageState extends State<CartPage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         ClipRRect(
-                          borderRadius: BorderRadius.circular(8),
-                          child: Image.asset(
+                          borderRadius: BorderRadius.circular(AppRadius.small),
+                          child: AppImage(
                             item.image,
+                            decodeWidth: 140,
                             width: 80,
                             height: 80,
                             fit: BoxFit.cover,
@@ -102,8 +100,8 @@ class _CartPageState extends State<CartPage> {
                             children: [
                               Text(
                                 item.title,
-                                style: GoogleFonts.comfortaa(
-                                  fontSize: 14,
+                                style: GoogleFonts.inter(
+                                  fontSize: AppText.body,
                                   fontWeight: FontWeight.w700,
                                   color: darkText,
                                 ),
@@ -111,14 +109,19 @@ class _CartPageState extends State<CartPage> {
                               const SizedBox(height: 4),
                               Text(
                                 item.price,
-                                style: GoogleFonts.comfortaa(
-                                  fontSize: 14,
+                                style: GoogleFonts.inter(
+                                  fontSize: AppText.body,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
                               const SizedBox(height: 6),
-                              Text('Color: ${item.color}'),
-                              Text('Size: ${item.size}'),
+                              Text(
+                                item.optionsLabel,
+                                style: GoogleFonts.inter(
+                                  fontSize: AppText.body,
+                                  color: AppColors.textMuted,
+                                ),
+                              ),
                             ],
                           ),
                         ),
@@ -142,17 +145,15 @@ class _CartPageState extends State<CartPage> {
                                 vertical: 4,
                               ),
                               decoration: BoxDecoration(
-                                color: Colors.grey.shade200,
-                                borderRadius: BorderRadius.circular(20),
+                                color: AppColors.surfaceMuted,
+                                borderRadius: BorderRadius.circular(AppRadius.large),
                               ),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   GestureDetector(
                                     onTap: () {
-                                      if (item.quantity > 1) {
-                                        setState(() => item.quantity--);
-                                      }
+                                      setCartQuantity(item, item.quantity - 1);
                                     },
                                     child: const Icon(Icons.remove, size: 18),
                                   ),
@@ -161,7 +162,7 @@ class _CartPageState extends State<CartPage> {
                                   const SizedBox(width: 10),
                                   GestureDetector(
                                     onTap: () {
-                                      setState(() => item.quantity++);
+                                      setCartQuantity(item, item.quantity + 1);
                                     },
                                     child: const Icon(Icons.add, size: 18),
                                   ),
@@ -183,43 +184,25 @@ class _CartPageState extends State<CartPage> {
               width: double.infinity,
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: Colors.grey[50],
-                borderRadius: BorderRadius.circular(16),
+                color: AppColors.surfaceMuted,
+                borderRadius: BorderRadius.circular(AppRadius.medium),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
                     'Order Summary',
-                    style: GoogleFonts.comfortaa(
-                      fontSize: 16,
+                    style: GoogleFonts.inter(
+                      fontSize: AppText.title,
                       fontWeight: FontWeight.w700,
                       color: darkText,
                     ),
                   ),
                   const SizedBox(height: 18),
-                  _row('Subtotal', '\$${subtotal.toStringAsFixed(0)}'),
-                  _row('Shipping', '\$0'),
-                  const Divider(),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Total',
-                        style: GoogleFonts.comfortaa(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      Text(
-                        '\$${subtotal.toStringAsFixed(0)}',
-                        style: GoogleFonts.comfortaa(
-                          fontSize: 22,
-                          fontWeight: FontWeight.w700,
-                          color: accent,
-                        ),
-                      ),
-                    ],
+                  PriceBreakdown(
+                    subtotal: cartSubtotal,
+                    tax: cartTax,
+                    total: cartTotal,
                   ),
                   const SizedBox(height: 16),
                   ElevatedButton(
@@ -231,13 +214,13 @@ class _CartPageState extends State<CartPage> {
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30),
+                        borderRadius: BorderRadius.circular(AppRadius.large),
                       ),
                     ),
                     child: Text(
                       'PROCEED TO CHECKOUT',
-                      style: GoogleFonts.comfortaa(
-                        fontSize: 13,
+                      style: GoogleFonts.inter(
+                        fontSize: AppText.body,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 1.2,
                       ),
@@ -250,16 +233,6 @@ class _CartPageState extends State<CartPage> {
         ),
       ),
       bottomNavigationBar: const GlassBottomNavWidget(selectedIndex: 2),
-    );
-  }
-
-  Widget _row(String title, String value) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(title),
-        Text(value),
-      ],
     );
   }
 }

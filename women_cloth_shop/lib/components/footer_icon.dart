@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 
 class FooterIcon extends StatelessWidget {
   final int index;
@@ -7,7 +8,7 @@ class FooterIcon extends StatelessWidget {
   const FooterIcon({
     super.key,
     required this.index,
-    this.color = const Color(0xFFC5A081),
+    this.color = AppColors.accent,
   });
 
   @override

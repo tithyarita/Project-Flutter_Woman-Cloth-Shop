@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../models/wishlist_store.dart';
 import '../models/cart_store.dart';
@@ -25,8 +26,8 @@ class _TrendingSectionState extends State<TrendingSection> {
   late List<bool> isFavorite;
   late List<bool> inCart;
 
-  static const Color darkText = Colors.black87;
-  static const Color accent = Color(0xFFC5A081);
+  static const Color darkText = AppColors.text;
+  static const Color accent = AppColors.accent;
 
   @override
   void initState() {
@@ -102,7 +103,7 @@ class _TrendingSectionState extends State<TrendingSection> {
           return Container(
             width: 170,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(22),
+              borderRadius: BorderRadius.circular(AppRadius.large),
               color: Colors.white,
               boxShadow: [
                 BoxShadow(
@@ -121,7 +122,7 @@ class _TrendingSectionState extends State<TrendingSection> {
                     children: [
                       ClipRRect(
                         borderRadius: const BorderRadius.vertical(
-                          top: Radius.circular(22),
+                          top: Radius.circular(AppRadius.large),
                         ),
                         child: Image.asset(
                           widget.trendingImages[i],
@@ -135,7 +136,7 @@ class _TrendingSectionState extends State<TrendingSection> {
                         child: Container(
                           decoration: BoxDecoration(
                             borderRadius: const BorderRadius.vertical(
-                              top: Radius.circular(22),
+                              top: Radius.circular(AppRadius.large),
                             ),
                             gradient: LinearGradient(
                               begin: Alignment.bottomCenter,
@@ -163,7 +164,7 @@ class _TrendingSectionState extends State<TrendingSection> {
                             padding: const EdgeInsets.all(6),
                             child: Icon(
                               fav ? Icons.favorite : Icons.favorite_border,
-                              color: fav ? Colors.red : Colors.black87,
+                              color: fav ? AppColors.error : AppColors.text,
                               size: 18,
                             ),
                           ),
@@ -183,8 +184,8 @@ class _TrendingSectionState extends State<TrendingSection> {
                         widget.productNames[i],
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.comfortaa(
-                          fontSize: 13,
+                        style: GoogleFonts.inter(
+                          fontSize: AppText.body,
                           fontWeight: FontWeight.w600,
                           color: darkText,
                         ),
@@ -194,8 +195,8 @@ class _TrendingSectionState extends State<TrendingSection> {
 
                       Text(
                         widget.prices[i],
-                        style: GoogleFonts.comfortaa(
-                          fontSize: 13,
+                        style: GoogleFonts.inter(
+                          fontSize: AppText.body,
                           fontWeight: FontWeight.bold,
                           color: accent,
                         ),
@@ -215,14 +216,14 @@ class _TrendingSectionState extends State<TrendingSection> {
                           ),
                           label: Text(
                             cart ? "Added" : "Add",
-                            style: const TextStyle(fontSize: 12),
+                            style: const TextStyle(fontSize: AppText.body),
                           ),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: cart ? Colors.green : accent,
+                            backgroundColor: cart ? AppColors.success : accent,
                             foregroundColor: Colors.white,
                             elevation: 0,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
+                              borderRadius: BorderRadius.circular(AppRadius.small),
                             ),
                           ),
                         ),

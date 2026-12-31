@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AboutAppPage extends StatelessWidget {
   const AboutAppPage({super.key});
 
-  static const Color darkText = Color(0xFF2D2926);
-  static const Color accent = Color(0xFFC5A081);
-  static const Color bgLight = Color(0xFFF9F7F2);
-  static const Color rose = Color(0xFFE8A87C);
+  static const Color darkText = AppColors.text;
+  static const Color accent = AppColors.accent;
+  static const Color bgLight = AppColors.background;
+  static const Color rose = AppColors.accent;
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +21,7 @@ class AboutAppPage extends StatelessWidget {
         iconTheme: const IconThemeData(color: darkText),
         title: Text(
           "About Us",
-          style: GoogleFonts.comfortaa(
+          style: GoogleFonts.inter(
             color: darkText,
             fontWeight: FontWeight.bold,
           ),
@@ -42,7 +43,7 @@ class AboutAppPage extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                 ),
-                borderRadius: BorderRadius.circular(24),
+                borderRadius: BorderRadius.circular(AppRadius.large),
               ),
               child: Column(
                 children: [
@@ -51,7 +52,7 @@ class AboutAppPage extends StatelessWidget {
                     height: 80,
                     decoration: BoxDecoration(
                       color: accent,
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(AppRadius.large),
                       boxShadow: [
                         BoxShadow(
                           color: accent.withOpacity(0.3),
@@ -72,7 +73,7 @@ class AboutAppPage extends StatelessWidget {
                   Text(
                     "NEARY FASHION",
                     style: GoogleFonts.comfortaa(
-                      fontSize: 22,
+                      fontSize: AppText.heading,
                       fontWeight: FontWeight.bold,
                       color: darkText,
                       letterSpacing: 3,
@@ -81,18 +82,18 @@ class AboutAppPage extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(
                     "Version 1.0.0",
-                    style: GoogleFonts.comfortaa(
-                      fontSize: 12,
-                      color: Colors.black45,
+                    style: GoogleFonts.inter(
+                      fontSize: AppText.body,
+                      color: AppColors.textMuted,
                     ),
                   ),
                   const SizedBox(height: 14),
                   Text(
                     "Your cozy corner for women's fashion —\ncurated with love, designed for you.",
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.comfortaa(
-                      fontSize: 13,
-                      color: Colors.black54,
+                    style: GoogleFonts.inter(
+                      fontSize: AppText.body,
+                      color: AppColors.textMuted,
                       height: 1.6,
                     ),
                   ),
@@ -178,7 +179,7 @@ class AboutAppPage extends StatelessWidget {
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(AppRadius.large),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withOpacity(0.04),
@@ -191,8 +192,8 @@ class AboutAppPage extends StatelessWidget {
                 children: [
                   Text(
                     "Stay Connected 💕",
-                    style: GoogleFonts.comfortaa(
-                      fontSize: 16,
+                    style: GoogleFonts.inter(
+                      fontSize: AppText.title,
                       fontWeight: FontWeight.bold,
                       color: darkText,
                     ),
@@ -211,9 +212,9 @@ class AboutAppPage extends StatelessWidget {
                   const SizedBox(height: 14),
                   Text(
                     "Tag us @nearyfashion — we'd love to see your style!",
-                    style: GoogleFonts.comfortaa(
-                      fontSize: 11,
-                      color: Colors.black38,
+                    style: GoogleFonts.inter(
+                      fontSize: AppText.caption,
+                      color: AppColors.textMuted,
                       fontStyle: FontStyle.italic,
                     ),
                   ),
@@ -227,9 +228,9 @@ class AboutAppPage extends StatelessWidget {
             Center(
               child: Text(
                 "Made with 💖 for every woman",
-                style: GoogleFonts.comfortaa(
-                  fontSize: 12,
-                  color: Colors.black38,
+                style: GoogleFonts.inter(
+                  fontSize: AppText.body,
+                  color: AppColors.textMuted,
                   fontStyle: FontStyle.italic,
                 ),
               ),
@@ -249,16 +250,16 @@ class AboutAppPage extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             color: color.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(AppRadius.medium),
           ),
           child: Icon(icon, color: color, size: 22),
         ),
         const SizedBox(height: 4),
         Text(
           label,
-          style: GoogleFonts.comfortaa(
-            fontSize: 9,
-            color: Colors.black45,
+          style: GoogleFonts.inter(
+            fontSize: AppText.caption,
+            color: AppColors.textMuted,
           ),
         ),
       ],
@@ -271,7 +272,7 @@ class AboutAppPage extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadius.large),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.04),
@@ -289,15 +290,15 @@ class AboutAppPage extends StatelessWidget {
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   color: accent.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(AppRadius.small),
                 ),
                 child: Icon(icon, size: 18, color: accent),
               ),
               const SizedBox(width: 12),
               Text(
                 title,
-                style: GoogleFonts.comfortaa(
-                  fontSize: 16,
+                style: GoogleFonts.inter(
+                  fontSize: AppText.title,
                   fontWeight: FontWeight.bold,
                   color: darkText,
                 ),
@@ -307,10 +308,10 @@ class AboutAppPage extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             content,
-            style: GoogleFonts.comfortaa(
-              color: Colors.black54,
+            style: GoogleFonts.inter(
+              color: AppColors.textMuted,
               height: 1.7,
-              fontSize: 12.5,
+              fontSize: AppText.body,
             ),
           ),
         ],

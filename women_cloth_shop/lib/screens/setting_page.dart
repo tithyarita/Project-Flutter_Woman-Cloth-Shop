@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 // 👇 Import your pages
 import 'help_center_page.dart';
 import 'about_app_page.dart';
 import 'rate_us_page.dart';
+import '../services/session.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
@@ -14,8 +16,8 @@ class SettingsPage extends StatefulWidget {
 }
 
 class _SettingsPageState extends State<SettingsPage> {
-  static const Color darkText = Color(0xFF2D2926);
-  static const Color accent = Color(0xFFC5A081);
+  static const Color darkText = AppColors.text;
+  static const Color accent = AppColors.accent;
 
   bool notifications = true;
   bool darkMode = false;
@@ -24,15 +26,15 @@ class _SettingsPageState extends State<SettingsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F7F2),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF9F7F2),
+        backgroundColor: AppColors.background,
         elevation: 0,
         centerTitle: true,
         iconTheme: const IconThemeData(color: darkText),
         title: Text(
           "Settings",
-          style: GoogleFonts.comfortaa(
+          style: GoogleFonts.inter(
             color: darkText,
             fontWeight: FontWeight.bold,
           ),
@@ -109,7 +111,7 @@ class _SettingsPageState extends State<SettingsPage> {
               width: double.infinity,
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(AppRadius.large),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withOpacity(0.05),
@@ -119,16 +121,16 @@ class _SettingsPageState extends State<SettingsPage> {
                 ],
               ),
               child: ListTile(
-                leading: const Icon(Icons.logout, color: Colors.red),
+                leading: const Icon(Icons.logout, color: AppColors.error),
                 title: Text(
                   "Logout",
-                  style: GoogleFonts.comfortaa(
-                    color: Colors.red,
+                  style: GoogleFonts.inter(
+                    color: AppColors.error,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
                 trailing: const Icon(Icons.chevron_right),
-                onTap: () {},
+                onTap: () => logout(context),
               ),
             ),
 
@@ -147,7 +149,7 @@ class _SettingsPageState extends State<SettingsPage> {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(AppRadius.large),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.05),
@@ -164,8 +166,8 @@ class _SettingsPageState extends State<SettingsPage> {
               alignment: Alignment.centerLeft,
               child: Text(
                 title,
-                style: GoogleFonts.comfortaa(
-                  fontSize: 16,
+                style: GoogleFonts.inter(
+                  fontSize: AppText.title,
                   fontWeight: FontWeight.bold,
                   color: darkText,
                 ),
@@ -185,7 +187,7 @@ class _SettingsPageState extends State<SettingsPage> {
       leading: Icon(icon, color: accent),
       title: Text(
         title,
-        style: GoogleFonts.comfortaa(
+        style: GoogleFonts.inter(
           color: darkText,
           fontWeight: FontWeight.w600,
         ),
@@ -207,7 +209,7 @@ class _SettingsPageState extends State<SettingsPage> {
       secondary: Icon(icon, color: accent),
       title: Text(
         title,
-        style: GoogleFonts.comfortaa(
+        style: GoogleFonts.inter(
           color: darkText,
           fontWeight: FontWeight.w600,
         ),

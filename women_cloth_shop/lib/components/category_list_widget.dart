@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../screens/dress_page.dart';
 import '../screens/tops_page.dart';
 import '../screens/skirts_page.dart';
 import '../screens/bags_page.dart';
-import '../pages/home_page.dart';
+import '../pages/main_shell.dart';
 import 'category_icons.dart';
 
 class CategoryListWidget extends StatelessWidget {
@@ -16,8 +17,8 @@ class CategoryListWidget extends StatelessWidget {
     this.activeIndex = 0,
   });
 
-  static const Color accent = Color(0xFFC5A081);
-  static const Color darkText = Color(0xFF2D2926);
+  static const Color accent = AppColors.accent;
+  static const Color darkText = AppColors.text;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +26,7 @@ class CategoryListWidget extends StatelessWidget {
       _CategoryItem(
         label: "All",
         icon: Icons.grid_view_rounded,
-        page: () => const HomePage(),
+        page: () => const MainShell(),
       ),
       _CategoryItem(
         label: "Dresses",
@@ -66,11 +67,19 @@ class CategoryListWidget extends StatelessWidget {
 
           return GestureDetector(
             onTap: () {
-              if (index != activeIndex) {
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(builder: (_) => item.page()),
-                );
+              if (index == activeIndex) return;
+              if (index == 0) {
+                openTab(context, ShellTab.shop);
+                return;
+              }
+              final route = MaterialPageRoute<void>(
+                builder: (_) => item.page(),
+              );
+              // Keep the main tabs underneath when leaving the shop.
+              if (activeIndex == 0) {
+                Navigator.push(context, route);
+              } else {
+                Navigator.pushReplacement(context, route);
               }
             },
             child: AnimatedContainer(
@@ -81,7 +90,7 @@ class CategoryListWidget extends StatelessWidget {
               ),
               decoration: BoxDecoration(
                 color: isActive ? accent : Colors.white,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppRadius.medium),
                 border: Border.all(
                   color: isActive ? accent : Colors.black.withOpacity(0.08),
                 ),
@@ -106,8 +115,8 @@ class CategoryListWidget extends StatelessWidget {
                   const SizedBox(width: 6),
                   Text(
                     item.label,
-                    style: GoogleFonts.comfortaa(
-                      fontSize: 12,
+                    style: GoogleFonts.inter(
+                      fontSize: AppText.body,
                       fontWeight: FontWeight.w700,
                       color: isActive ? Colors.white : darkText,
                     ),

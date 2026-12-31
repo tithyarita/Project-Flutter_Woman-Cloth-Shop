@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../components/app_image.dart';
 import '../models/order.dart';
 import '../models/order_store.dart';
 
@@ -13,8 +15,8 @@ class OrderHistoryPage extends StatefulWidget {
 class _OrderHistoryPageState extends State<OrderHistoryPage> {
   bool _isLoading = true;
 
-  static const Color darkText = Color(0xFF2D2926);
-  static const Color accent = Color(0xFFC5A081);
+  static const Color darkText = AppColors.text;
+  static const Color accent = AppColors.accent;
 
   @override
   void initState() {
@@ -35,14 +37,14 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F7F2),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF9F7F2),
+        backgroundColor: AppColors.background,
         elevation: 0,
         centerTitle: true,
         title: Text(
           "Order History",
-          style: GoogleFonts.comfortaa(
+          style: GoogleFonts.inter(
             color: darkText,
             fontWeight: FontWeight.bold,
           ),
@@ -54,8 +56,8 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
               ? Center(
                   child: Text(
                     "No orders yet",
-                    style: GoogleFonts.comfortaa(
-                      color: Colors.black54,
+                    style: GoogleFonts.inter(
+                      color: AppColors.textMuted,
                     ),
                   ),
                 )
@@ -72,7 +74,7 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: BorderRadius.circular(AppRadius.large),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withOpacity(0.05),
@@ -90,18 +92,18 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
                               children: [
                                 Text(
                                   "Order #${order.id}",
-                                  style: GoogleFonts.comfortaa(
+                                  style: GoogleFonts.inter(
                                     fontWeight: FontWeight.bold,
-                                    fontSize: 14,
+                                    fontSize: AppText.body,
                                     color: darkText,
                                   ),
                                 ),
                                 Text(
                                   order.status.name,
-                                  style: GoogleFonts.comfortaa(
-                                    fontSize: 12,
+                                  style: GoogleFonts.inter(
+                                    fontSize: AppText.body,
                                     color: order.status == OrderStatus.delivered
-                                        ? Colors.green
+                                        ? AppColors.success
                                         : Colors.orange,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -114,9 +116,9 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
                             // DATE
                             Text(
                               "${order.date.day}/${order.date.month}/${order.date.year}",
-                              style: GoogleFonts.comfortaa(
-                                fontSize: 11,
-                                color: Colors.black45,
+                              style: GoogleFonts.inter(
+                                fontSize: AppText.caption,
+                                color: AppColors.textMuted,
                               ),
                             ),
 
@@ -130,9 +132,10 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
                                   child: Row(
                                     children: [
                                       ClipRRect(
-                                        borderRadius: BorderRadius.circular(8),
-                                        child: Image.asset(
+                                        borderRadius: BorderRadius.circular(AppRadius.small),
+                                        child: AppImage(
                                           item.image,
+                                          decodeWidth: 100,
                                           width: 45,
                                           height: 45,
                                           fit: BoxFit.cover,
@@ -142,17 +145,17 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
                                       Expanded(
                                         child: Text(
                                           item.title,
-                                          style: GoogleFonts.comfortaa(
-                                            fontSize: 13,
+                                          style: GoogleFonts.inter(
+                                            fontSize: AppText.body,
                                             color: darkText,
                                           ),
                                         ),
                                       ),
                                       Text(
                                         "x${item.quantity}",
-                                        style: GoogleFonts.comfortaa(
-                                          fontSize: 12,
-                                          color: Colors.black54,
+                                        style: GoogleFonts.inter(
+                                          fontSize: AppText.body,
+                                          color: AppColors.textMuted,
                                         ),
                                       ),
                                     ],
@@ -169,14 +172,14 @@ class _OrderHistoryPageState extends State<OrderHistoryPage> {
                               children: [
                                 Text(
                                   "Total",
-                                  style: GoogleFonts.comfortaa(
+                                  style: GoogleFonts.inter(
                                     fontWeight: FontWeight.bold,
                                     color: darkText,
                                   ),
                                 ),
                                 Text(
                                   "\$${order.totalPrice.toStringAsFixed(2)}",
-                                  style: GoogleFonts.comfortaa(
+                                  style: GoogleFonts.inter(
                                     fontWeight: FontWeight.bold,
                                     color: accent,
                                   ),

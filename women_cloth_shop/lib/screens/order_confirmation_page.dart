@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../components/glass_bottom_nav_widget.dart';
@@ -21,9 +22,9 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage>
   late AnimationController _pulseController;
   late Animation<double> _pulseAnimation;
 
-  static const Color accent = Color(0xFFC5A081);
-  static const Color darkText = Color(0xFF2D2926);
-  static const Color bgLight = Color(0xFFF9F7F2);
+  static const Color accent = AppColors.accent;
+  static const Color darkText = AppColors.text;
+  static const Color bgLight = AppColors.background;
 
   @override
   void initState() {
@@ -95,7 +96,7 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage>
                   shape: BoxShape.circle,
                   color: completed ? accent : Colors.transparent,
                   border: Border.all(
-                    color: completed ? accent : Colors.grey.shade300,
+                    color: completed ? accent : AppColors.border,
                     width: completed ? 0 : 1.5,
                   ),
                   boxShadow: completed
@@ -122,7 +123,7 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage>
                           completed ? Icons.check : icon,
                           size: completed ? 20 : 18,
                           color:
-                              completed ? Colors.white : Colors.grey.shade400,
+                              completed ? Colors.white : AppColors.textMuted,
                         ),
                 ),
               ),
@@ -134,8 +135,8 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage>
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       colors: [
-                        completed ? accent : Colors.grey.shade200,
-                        Colors.grey.shade200,
+                        completed ? accent : AppColors.surfaceMuted,
+                        AppColors.surfaceMuted,
                       ],
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
@@ -156,18 +157,18 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage>
                 children: [
                   Text(
                     title,
-                    style: GoogleFonts.comfortaa(
-                      fontSize: 14,
+                    style: GoogleFonts.inter(
+                      fontSize: AppText.body,
                       fontWeight: FontWeight.w700,
-                      color: completed ? darkText : Colors.grey.shade400,
+                      color: completed ? darkText : AppColors.textMuted,
                     ),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     subtitle,
-                    style: GoogleFonts.comfortaa(
-                      fontSize: 12,
-                      color: completed ? Colors.black54 : Colors.grey.shade300,
+                    style: GoogleFonts.inter(
+                      fontSize: AppText.body,
+                      color: AppColors.textMuted,
                     ),
                   ),
                   if (!isLast) const SizedBox(height: 36),
@@ -210,8 +211,8 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage>
         iconTheme: const IconThemeData(color: darkText),
         title: Text(
           'Order',
-          style: GoogleFonts.comfortaa(
-            fontSize: 16,
+          style: GoogleFonts.inter(
+            fontSize: AppText.title,
             fontWeight: FontWeight.w700,
             color: darkText,
           ),
@@ -222,9 +223,9 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage>
         children: [
           // Ambient abstract circles
           _buildAmbientCircle(200, accent, -60, 40),
-          _buildAmbientCircle(140, const Color(0xFFE8D5C4), null, 300,
+          _buildAmbientCircle(140, AppColors.accentSoft, null, 300,
               blur: 80),
-          _buildAmbientCircle(100, const Color(0xFFD4B8A0), 260, 500, blur: 60),
+          _buildAmbientCircle(100, AppColors.accentSoft, 260, 500, blur: 60),
 
           SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -247,7 +248,7 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage>
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       gradient: const LinearGradient(
-                        colors: [accent, Color(0xFF8C6A58)],
+                        colors: [accent, AppColors.accent],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
@@ -276,7 +277,7 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage>
                   'Thank you${customer != null ? ', $customer' : ''}!',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.comfortaa(
-                    fontSize: 24,
+                    fontSize: AppText.heading,
                     fontWeight: FontWeight.w700,
                     color: darkText,
                     height: 1.3,
@@ -290,9 +291,9 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage>
                       ? 'Your order of \$${total.toStringAsFixed(0)} has been gracefully received.'
                       : 'Your order has been gracefully received.',
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.comfortaa(
-                    fontSize: 13,
-                    color: Colors.black54,
+                  style: GoogleFonts.inter(
+                    fontSize: AppText.body,
+                    color: AppColors.textMuted,
                     height: 1.5,
                   ),
                 ),
@@ -305,7 +306,7 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage>
                       const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                   decoration: BoxDecoration(
                     color: accent.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(30),
+                    borderRadius: BorderRadius.circular(AppRadius.large),
                     border: Border.all(
                       color: accent.withValues(alpha: 0.2),
                     ),
@@ -318,14 +319,14 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage>
                         height: 8,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: currentStep >= 3 ? Colors.green : accent,
+                          color: currentStep >= 3 ? AppColors.success : accent,
                         ),
                       ),
                       const SizedBox(width: 10),
                       Text(
                         getStatusText(),
-                        style: GoogleFonts.comfortaa(
-                          fontSize: 13,
+                        style: GoogleFonts.inter(
+                          fontSize: AppText.body,
                           fontWeight: FontWeight.w600,
                           color: darkText,
                         ),
@@ -342,7 +343,7 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage>
                   padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(24),
+                    borderRadius: BorderRadius.circular(AppRadius.large),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withValues(alpha: 0.04),
@@ -368,8 +369,8 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage>
                           const SizedBox(width: 10),
                           Text(
                             'Journey',
-                            style: GoogleFonts.comfortaa(
-                              fontSize: 16,
+                            style: GoogleFonts.inter(
+                              fontSize: AppText.title,
                               fontWeight: FontWeight.w700,
                               color: darkText,
                             ),
@@ -421,9 +422,9 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage>
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(AppRadius.large),
                       border: Border.all(
-                        color: Colors.grey.shade100,
+                        color: AppColors.surfaceMuted,
                       ),
                     ),
                     child: Row(
@@ -432,7 +433,7 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage>
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
                             color: accent.withValues(alpha: 0.1),
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(AppRadius.medium),
                           ),
                           child: const Icon(
                             Icons.receipt_long_outlined,
@@ -446,16 +447,16 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage>
                           children: [
                             Text(
                               'Order Total',
-                              style: GoogleFonts.comfortaa(
-                                fontSize: 12,
-                                color: Colors.black45,
+                              style: GoogleFonts.inter(
+                                fontSize: AppText.body,
+                                color: AppColors.textMuted,
                               ),
                             ),
                             const SizedBox(height: 4),
                             Text(
                               '\$${total.toStringAsFixed(0)}.00',
                               style: GoogleFonts.comfortaa(
-                                fontSize: 20,
+                                fontSize: AppText.heading,
                                 fontWeight: FontWeight.w700,
                                 color: accent,
                               ),
@@ -467,15 +468,15 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage>
                           padding: const EdgeInsets.symmetric(
                               horizontal: 12, vertical: 6),
                           decoration: BoxDecoration(
-                            color: Colors.green.withValues(alpha: 0.08),
-                            borderRadius: BorderRadius.circular(20),
+                            color: AppColors.success.withValues(alpha: 0.08),
+                            borderRadius: BorderRadius.circular(AppRadius.large),
                           ),
                           child: Text(
                             'PAID',
-                            style: GoogleFonts.comfortaa(
-                              fontSize: 10,
+                            style: GoogleFonts.inter(
+                              fontSize: AppText.caption,
                               fontWeight: FontWeight.w700,
-                              color: Colors.green,
+                              color: AppColors.success,
                               letterSpacing: 1,
                             ),
                           ),
@@ -504,13 +505,13 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage>
                       foregroundColor: Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(AppRadius.medium),
                       ),
                     ),
                     child: Text(
                       'CONTINUE SHOPPING',
-                      style: GoogleFonts.comfortaa(
-                        fontSize: 13,
+                      style: GoogleFonts.inter(
+                        fontSize: AppText.body,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 1.2,
                       ),
@@ -535,15 +536,15 @@ class _OrderConfirmationPageState extends State<OrderConfirmationPage>
                     },
                     style: OutlinedButton.styleFrom(
                       foregroundColor: darkText,
-                      side: BorderSide(color: Colors.grey.shade300),
+                      side: BorderSide(color: AppColors.border),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(AppRadius.medium),
                       ),
                     ),
                     child: Text(
                       'VIEW ORDER HISTORY',
-                      style: GoogleFonts.comfortaa(
-                        fontSize: 13,
+                      style: GoogleFonts.inter(
+                        fontSize: AppText.body,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 0.5,
                       ),

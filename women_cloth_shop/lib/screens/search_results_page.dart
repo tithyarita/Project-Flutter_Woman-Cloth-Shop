@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../components/app_image.dart';
 import '../data/product_catalog.dart';
 import '../models/product.dart';
 import '../screens/product_detail_page.dart';
@@ -17,9 +19,9 @@ class SearchResultsPage extends StatefulWidget {
 class _SearchResultsPageState extends State<SearchResultsPage> {
   late List<MapEntry<String, Map<String, dynamic>>> _results;
 
-  static const Color accent = Color(0xFFC5A081);
-  static const Color darkText = Color(0xFF2D2926);
-  static const Color bgLight = Color(0xFFF9F7F2);
+  static const Color accent = AppColors.accent;
+  static const Color darkText = AppColors.text;
+  static const Color bgLight = AppColors.background;
 
   @override
   void initState() {
@@ -53,8 +55,8 @@ class _SearchResultsPageState extends State<SearchResultsPage> {
         iconTheme: const IconThemeData(color: darkText),
         title: Text(
           'Search Results',
-          style: GoogleFonts.comfortaa(
-            fontSize: 16,
+          style: GoogleFonts.inter(
+            fontSize: AppText.title,
             fontWeight: FontWeight.w700,
             color: darkText,
           ),
@@ -80,9 +82,9 @@ class _SearchResultsPageState extends State<SearchResultsPage> {
                 const SizedBox(width: 10),
                 Text(
                   '${_results.length} result${_results.length == 1 ? '' : 's'} for "${widget.query}"',
-                  style: GoogleFonts.comfortaa(
-                    fontSize: 13,
-                    color: Colors.black54,
+                  style: GoogleFonts.inter(
+                    fontSize: AppText.body,
+                    color: AppColors.textMuted,
                   ),
                 ),
               ],
@@ -101,13 +103,13 @@ class _SearchResultsPageState extends State<SearchResultsPage> {
                         Icon(
                           Icons.search_off_rounded,
                           size: 48,
-                          color: Colors.grey.shade300,
+                          color: AppColors.border,
                         ),
                         const SizedBox(height: 16),
                         Text(
                           'No results found',
-                          style: GoogleFonts.comfortaa(
-                            fontSize: 16,
+                          style: GoogleFonts.inter(
+                            fontSize: AppText.title,
                             fontWeight: FontWeight.w600,
                             color: darkText,
                           ),
@@ -115,9 +117,9 @@ class _SearchResultsPageState extends State<SearchResultsPage> {
                         const SizedBox(height: 8),
                         Text(
                           'Try a different search term',
-                          style: GoogleFonts.comfortaa(
-                            fontSize: 13,
-                            color: Colors.black45,
+                          style: GoogleFonts.inter(
+                            fontSize: AppText.body,
+                            color: AppColors.textMuted,
                           ),
                         ),
                       ],
@@ -152,7 +154,7 @@ class _SearchResultsPageState extends State<SearchResultsPage> {
                           child: Container(
                             decoration: BoxDecoration(
                               color: Colors.white,
-                              borderRadius: BorderRadius.circular(18),
+                              borderRadius: BorderRadius.circular(AppRadius.medium),
                               boxShadow: [
                                 BoxShadow(
                                   color: Colors.black.withValues(alpha: 0.04),
@@ -166,9 +168,10 @@ class _SearchResultsPageState extends State<SearchResultsPage> {
                                 // Image
                                 ClipRRect(
                                   borderRadius: const BorderRadius.horizontal(
-                                      left: Radius.circular(18)),
-                                  child: Image.asset(
+                                      left: Radius.circular(AppRadius.medium)),
+                                  child: AppImage(
                                     image,
+                                    decodeWidth: 200,
                                     width: 100,
                                     height: 120,
                                     fit: BoxFit.cover,
@@ -186,8 +189,8 @@ class _SearchResultsPageState extends State<SearchResultsPage> {
                                       children: [
                                         Text(
                                           name,
-                                          style: GoogleFonts.comfortaa(
-                                            fontSize: 15,
+                                          style: GoogleFonts.inter(
+                                            fontSize: AppText.title,
                                             fontWeight: FontWeight.w700,
                                             color: darkText,
                                           ),
@@ -196,9 +199,9 @@ class _SearchResultsPageState extends State<SearchResultsPage> {
                                         if (material.isNotEmpty)
                                           Text(
                                             material,
-                                            style: GoogleFonts.comfortaa(
-                                              fontSize: 11,
-                                              color: Colors.black45,
+                                            style: GoogleFonts.inter(
+                                              fontSize: AppText.caption,
+                                              color: AppColors.textMuted,
                                             ),
                                           ),
                                         const SizedBox(height: 6),
@@ -206,13 +209,13 @@ class _SearchResultsPageState extends State<SearchResultsPage> {
                                           children: [
                                             Icon(Icons.star,
                                                 size: 14,
-                                                color: const Color(0xFFFFB800)),
+                                                color: AppColors.star),
                                             const SizedBox(width: 4),
                                             Text(
                                               '$rating ($reviews)',
-                                              style: GoogleFonts.comfortaa(
-                                                fontSize: 11,
-                                                color: Colors.black54,
+                                              style: GoogleFonts.inter(
+                                                fontSize: AppText.caption,
+                                                color: AppColors.textMuted,
                                               ),
                                             ),
                                           ],
@@ -220,8 +223,8 @@ class _SearchResultsPageState extends State<SearchResultsPage> {
                                         const SizedBox(height: 6),
                                         Text(
                                           price,
-                                          style: GoogleFonts.comfortaa(
-                                            fontSize: 16,
+                                          style: GoogleFonts.inter(
+                                            fontSize: AppText.title,
                                             fontWeight: FontWeight.bold,
                                             color: accent,
                                           ),
@@ -234,7 +237,7 @@ class _SearchResultsPageState extends State<SearchResultsPage> {
                                   padding: const EdgeInsets.only(right: 16),
                                   child: Icon(
                                     Icons.chevron_right,
-                                    color: Colors.grey.shade300,
+                                    color: AppColors.border,
                                     size: 20,
                                   ),
                                 ),

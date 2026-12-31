@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../models/product.dart';
-import '../components/product_card.dart';
+import '../components/product_grid.dart';
 import '../components/navigation_bar_widget.dart';
 import '../components/search_bar_widget.dart';
 import '../components/category_list_widget.dart';
@@ -26,16 +26,16 @@ class _BagsPageState extends State<BagsPage> {
     setState(() => _isMenuOpen = false);
   }
 
-  static const Color backgroundColor = Color(0xFFF9F7F2);
-  static const Color accent = Color(0xFFC5A081);
-  static const Color darkText = Color(0xFF2D2926);
+  static const Color backgroundColor = AppColors.background;
+  static const Color accent = AppColors.accent;
+  static const Color darkText = AppColors.text;
 
   List<Product> get allPants => const [
     Product(
       id: "product_pants_001",
       name: "White Short Pant",
       price: "\$89",
-      image: "../../assets/images/pant1.jpg",
+      image: "assets/images/pant1.jpg",
       rating: 4.7,
       reviewCount: 178,
     ),
@@ -43,7 +43,7 @@ class _BagsPageState extends State<BagsPage> {
       id: "product_pants_002",
       name: "Pink Short Pant",
       price: "\$79",
-      image: "../../assets/images/pant2.jpg",
+      image: "assets/images/pant2.jpg",
       rating: 4.5,
       reviewCount: 143,
     ),
@@ -51,7 +51,7 @@ class _BagsPageState extends State<BagsPage> {
       id: "product_pants_003",
       name: "Short Jean",
       price: "\$99",
-      image: "../../assets/images/pant3.webp",
+      image: "assets/images/pant3.webp",
       rating: 4.8,
       reviewCount: 96,
     ),
@@ -59,7 +59,7 @@ class _BagsPageState extends State<BagsPage> {
       id: "product_pants_004",
       name: "White Long Pant",
       price: "\$89",
-      image: "../../assets/images/pant4.jpg",
+      image: "assets/images/pant4.jpg",
       rating: 4.7,
       reviewCount: 178,
     ),
@@ -67,7 +67,7 @@ class _BagsPageState extends State<BagsPage> {
       id: "product_pants_005",
       name: "Long Jean",
       price: "\$79",
-      image: "../../assets/images/pant5.webp",
+      image: "assets/images/pant5.webp",
       rating: 4.5,
       reviewCount: 143,
     ),
@@ -75,7 +75,7 @@ class _BagsPageState extends State<BagsPage> {
       id: "product_pants_006",
       name: "Long Pink Pilate Pant",
       price: "\$99",
-      image: "../../assets/images/pant6.jpg",
+      image: "assets/images/pant6.jpg",
       rating: 4.8,
       reviewCount: 96,
     ),
@@ -98,7 +98,12 @@ class _BagsPageState extends State<BagsPage> {
         children: [
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              padding: EdgeInsets.fromLTRB(
+                pagePadding(context),
+                10,
+                pagePadding(context),
+                0,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -118,7 +123,7 @@ class _BagsPageState extends State<BagsPage> {
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
                           color: accent,
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(AppRadius.small),
                         ),
                         child: const PantIcon(
                           color: Colors.white,
@@ -132,16 +137,16 @@ class _BagsPageState extends State<BagsPage> {
                           Text(
                             "Pants",
                             style: GoogleFonts.comfortaa(
-                              fontSize: 22,
+                              fontSize: AppText.heading,
                               fontWeight: FontWeight.bold,
                               color: darkText,
                             ),
                           ),
                           Text(
                             "${pants.length} items",
-                            style: GoogleFonts.comfortaa(
-                              fontSize: 11,
-                              color: Colors.black45,
+                            style: GoogleFonts.inter(
+                              fontSize: AppText.caption,
+                              color: AppColors.textMuted,
                             ),
                           ),
                         ],
@@ -161,7 +166,7 @@ class _BagsPageState extends State<BagsPage> {
                           ),
                           decoration: BoxDecoration(
                             color: _priceFilter.isActive ? accent : Colors.white,
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(AppRadius.medium),
                             border: Border.all(
                               color: _priceFilter.isActive
                                   ? accent
@@ -178,8 +183,8 @@ class _BagsPageState extends State<BagsPage> {
                               const SizedBox(width: 6),
                               Text(
                                 _priceFilter.isActive ? "Filtered" : "Filter",
-                                style: GoogleFonts.comfortaa(
-                                  fontSize: 12,
+                                style: GoogleFonts.inter(
+                                  fontSize: AppText.body,
                                   fontWeight: FontWeight.w600,
                                   color: _priceFilter.isActive ? Colors.white : darkText,
                                 ),
@@ -199,22 +204,13 @@ class _BagsPageState extends State<BagsPage> {
                         ? Center(
                             child: Text(
                               "No products in this price range",
-                              style: GoogleFonts.comfortaa(
-                                fontSize: 14,
-                                color: Colors.black45,
+                              style: GoogleFonts.inter(
+                                fontSize: AppText.body,
+                                color: AppColors.textMuted,
                               ),
                             ),
                           )
-                        : MasonryGridView.count(
-                            crossAxisCount: 2,
-                            physics: const BouncingScrollPhysics(),
-                            mainAxisSpacing: 14,
-                            crossAxisSpacing: 14,
-                            itemCount: pants.length,
-                            itemBuilder: (_, index) {
-                              return ProductCardWidget(product: pants[index]);
-                            },
-                          ),
+                        : ProductGrid(products: pants),
                   ),
                 ],
               ),

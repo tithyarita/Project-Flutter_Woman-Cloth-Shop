@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class SizeSelector extends StatefulWidget {
@@ -20,8 +21,8 @@ class SizeSelector extends StatefulWidget {
 class _SizeSelectorState extends State<SizeSelector> {
   late String _selectedSize;
 
-  static const Color accent = Color(0xFFC5A081);
-  static const Color darkText = Color(0xFF2D2926);
+  static const Color accent = AppColors.accent;
+  static const Color darkText = AppColors.text;
 
   @override
   void initState() {
@@ -40,8 +41,8 @@ class _SizeSelectorState extends State<SizeSelector> {
           children: [
             Text(
               'Size',
-              style: GoogleFonts.comfortaa(
-                fontSize: 14,
+              style: GoogleFonts.inter(
+                fontSize: AppText.body,
                 fontWeight: FontWeight.w700,
                 color: darkText,
               ),
@@ -53,7 +54,7 @@ class _SizeSelectorState extends State<SizeSelector> {
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: accent.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(AppRadius.small),
                 ),
                 child: Row(
                   children: [
@@ -61,8 +62,8 @@ class _SizeSelectorState extends State<SizeSelector> {
                     const SizedBox(width: 4),
                     Text(
                       'Size Guide',
-                      style: GoogleFonts.comfortaa(
-                        fontSize: 11,
+                      style: GoogleFonts.inter(
+                        fontSize: AppText.caption,
                         color: accent,
                         fontWeight: FontWeight.w600,
                       ),
@@ -94,10 +95,10 @@ class _SizeSelectorState extends State<SizeSelector> {
                   height: 48,
                   margin: const EdgeInsets.only(right: 10),
                   decoration: BoxDecoration(
-                    color: isSelected ? accent.withOpacity(0.15) : Colors.white,
-                    borderRadius: BorderRadius.circular(10),
+                    color: isSelected ? accent : Colors.white,
+                    borderRadius: BorderRadius.circular(AppRadius.small),
                     border: Border.all(
-                      color: isSelected ? accent : Colors.grey[300]!,
+                      color: isSelected ? accent : AppColors.border,
                       width: isSelected ? 2 : 1,
                     ),
                     boxShadow: isSelected
@@ -113,11 +114,11 @@ class _SizeSelectorState extends State<SizeSelector> {
                   child: Center(
                     child: Text(
                       size,
-                      style: GoogleFonts.comfortaa(
-                        fontSize: 13,
+                      style: GoogleFonts.inter(
+                        fontSize: AppText.body,
                         fontWeight:
                             isSelected ? FontWeight.w700 : FontWeight.w500,
-                        color: isSelected ? Colors.white : Colors.grey[700],
+                        color: isSelected ? Colors.white : AppColors.textMuted,
                       ),
                     ),
                   ),
@@ -135,7 +136,8 @@ class _SizeSelectorState extends State<SizeSelector> {
     showModalBottomSheet(
       context: context,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius:
+            BorderRadius.vertical(top: Radius.circular(AppRadius.large)),
       ),
       builder: (context) {
         return Container(
@@ -151,7 +153,7 @@ class _SizeSelectorState extends State<SizeSelector> {
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
                       color: accent.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(AppRadius.small),
                     ),
                     child:
                         const Icon(Icons.straighten, color: accent, size: 20),
@@ -159,8 +161,8 @@ class _SizeSelectorState extends State<SizeSelector> {
                   const SizedBox(width: 12),
                   Text(
                     'Size Guide',
-                    style: GoogleFonts.comfortaa(
-                      fontSize: 18,
+                    style: GoogleFonts.inter(
+                      fontSize: AppText.title,
                       fontWeight: FontWeight.bold,
                       color: darkText,
                     ),
@@ -172,7 +174,7 @@ class _SizeSelectorState extends State<SizeSelector> {
 
               // TABLE
               Table(
-                border: TableBorder.all(color: Colors.grey.shade200),
+                border: TableBorder.all(color: AppColors.surfaceMuted),
                 columnWidths: const {
                   0: FlexColumnWidth(1),
                   1: FlexColumnWidth(1),
@@ -208,12 +210,12 @@ class _SizeSelectorState extends State<SizeSelector> {
                     backgroundColor: accent,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(AppRadius.medium),
                     ),
                   ),
                   child: Text(
                     'Close',
-                    style: GoogleFonts.comfortaa(
+                    style: GoogleFonts.inter(
                       color: Colors.white,
                       fontWeight: FontWeight.w700,
                     ),
@@ -233,8 +235,8 @@ class _SizeSelectorState extends State<SizeSelector> {
       child: Text(
         text,
         textAlign: TextAlign.center,
-        style: GoogleFonts.comfortaa(
-          fontSize: 12,
+        style: GoogleFonts.inter(
+          fontSize: AppText.body,
           fontWeight: isHeader ? FontWeight.w700 : FontWeight.w500,
           color: darkText,
         ),

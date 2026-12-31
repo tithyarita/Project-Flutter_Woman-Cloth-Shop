@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../app_image.dart';
 import '../../models/cart_store.dart';
 
 class OrderReviewSection extends StatelessWidget {
@@ -7,7 +9,7 @@ class OrderReviewSection extends StatelessWidget {
 
   const OrderReviewSection({super.key, required this.cartItems});
 
-  static const Color darkText = Color(0xFF2D2926);
+  static const Color darkText = AppColors.text;
 
   @override
   Widget build(BuildContext context) {
@@ -17,8 +19,8 @@ class OrderReviewSection extends StatelessWidget {
         // TITLE (FIXED FONT)
         Text(
           'Review Order',
-          style: GoogleFonts.comfortaa(
-            fontSize: 18,
+          style: GoogleFonts.inter(
+            fontSize: AppText.title,
             fontWeight: FontWeight.w700,
             color: darkText,
           ),
@@ -37,12 +39,13 @@ class OrderReviewSection extends StatelessWidget {
                   height: 60,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(6),
-                    color: Colors.grey[200],
+                    color: AppColors.surfaceMuted,
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(6),
-                    child: Image.asset(
+                    child: AppImage(
                       item.image,
+                      decodeWidth: 140,
                       fit: BoxFit.cover,
                     ),
                   ),
@@ -54,18 +57,18 @@ class OrderReviewSection extends StatelessWidget {
                     children: [
                       Text(
                         item.title,
-                        style: GoogleFonts.comfortaa(
-                          fontSize: 14,
+                        style: GoogleFonts.inter(
+                          fontSize: AppText.body,
                           fontWeight: FontWeight.w600,
                           color: darkText,
                         ),
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'One Size',
-                        style: GoogleFonts.comfortaa(
-                          fontSize: 11,
-                          color: Colors.grey,
+                        item.optionsLabel,
+                        style: GoogleFonts.inter(
+                          fontSize: AppText.caption,
+                          color: AppColors.textMuted,
                         ),
                       ),
                     ],
@@ -76,8 +79,8 @@ class OrderReviewSection extends StatelessWidget {
                   children: [
                     Text(
                       item.price,
-                      style: GoogleFonts.comfortaa(
-                        fontSize: 13,
+                      style: GoogleFonts.inter(
+                        fontSize: AppText.body,
                         fontWeight: FontWeight.w700,
                         color: darkText,
                       ),
@@ -85,9 +88,9 @@ class OrderReviewSection extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       'Qty: ${item.quantity}',
-                      style: GoogleFonts.comfortaa(
-                        fontSize: 11,
-                        color: Colors.grey,
+                      style: GoogleFonts.inter(
+                        fontSize: AppText.caption,
+                        color: AppColors.textMuted,
                       ),
                     ),
                   ],

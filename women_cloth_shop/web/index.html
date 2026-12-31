@@ -31,11 +31,33 @@
 
   <title>women_cloth_shop</title>
   <link rel="manifest" href="manifest.json">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F9F7F2">
+
+  <!-- Logo shown until the app draws its first screen. -->
+  <style>
+    body { margin: 0; background: #F9F7F2; }
+    #splash {
+      position: fixed; inset: 0; z-index: 1; display: grid; place-items: center;
+      background: #F9F7F2; transition: opacity .3s; pointer-events: none;
+    }
+    #splash img {
+      width: 120px; height: 120px; border-radius: 50%; object-fit: cover;
+      animation: breathe 1.8s ease-in-out infinite;
+    }
+    @keyframes breathe { 50% { opacity: .55; transform: scale(.97); } }
+    @media (prefers-reduced-motion: reduce) { #splash img { animation: none; } }
+  </style>
 </head>
 <body>
-  <!-- Google Maps JavaScript API for web builds -->
-  <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_WEB_API_KEY_HERE"></script>
-
+  <div id="splash"><img src="icons/logo.webp" alt="NEARY Fashion is loading"></div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var splash = document.getElementById('splash');
+      splash.style.opacity = 0;
+      setTimeout(function () { splash.remove(); }, 300);
+    });
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader

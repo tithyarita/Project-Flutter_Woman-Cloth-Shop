@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class FooterWidget extends StatelessWidget {
   const FooterWidget({super.key});
 
-  static const Color darkText = Color(0xFF2D2926);
+  static const Color darkText = AppColors.text;
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +20,7 @@ class FooterWidget extends StatelessWidget {
           Text(
             "NEARY",
             style: GoogleFonts.comfortaa(
-              fontSize: 20,
+              fontSize: AppText.heading,
               fontWeight: FontWeight.bold,
               letterSpacing: 3,
             ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class PaymentMethodSection extends StatelessWidget {
@@ -11,8 +12,8 @@ class PaymentMethodSection extends StatelessWidget {
     required this.onPaymentChanged,
   });
 
-  static const Color darkText = Color(0xFF2D2926);
-  static const Color accent = Color(0xFFC5A081);
+  static const Color darkText = AppColors.text;
+  static const Color accent = AppColors.accent;
 
   Widget _buildOption({
     required String id,
@@ -28,10 +29,10 @@ class PaymentMethodSection extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           border: Border.all(
-            color: isSelected ? accent : Colors.grey.shade300,
+            color: isSelected ? accent : AppColors.border,
             width: 2,
           ),
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(AppRadius.small),
           color: isSelected ? accent.withOpacity(0.08) : Colors.white,
         ),
         child: Row(
@@ -40,8 +41,8 @@ class PaymentMethodSection extends StatelessWidget {
             const SizedBox(width: 16),
             Text(
               title,
-              style: GoogleFonts.comfortaa(
-                fontSize: 14,
+              style: GoogleFonts.inter(
+                fontSize: AppText.body,
                 fontWeight: FontWeight.w600,
                 color: darkText,
               ),
@@ -60,8 +61,8 @@ class PaymentMethodSection extends StatelessWidget {
         // TITLE (FIXED FONT)
         Text(
           'Payment Method',
-          style: GoogleFonts.comfortaa(
-            fontSize: 18,
+          style: GoogleFonts.inter(
+            fontSize: AppText.title,
             fontWeight: FontWeight.w700,
             color: darkText,
           ),

@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 
 class AuthService {
-  final FirebaseAuth _auth = FirebaseAuth.instance;
+  FirebaseAuth get _auth => FirebaseAuth.instance;
 
   // ── Stream: listen to auth state changes ──
   Stream<User?> get authStateChanges => _auth.authStateChanges();
@@ -30,6 +30,10 @@ class AuthService {
       password: password,
     );
   }
+
+  // ── Email a password reset link ──
+  Future<void> sendPasswordReset(String email) =>
+      _auth.sendPasswordResetEmail(email: email.trim());
 
   // ── Sign Out ──
   Future<void> signOut() async {

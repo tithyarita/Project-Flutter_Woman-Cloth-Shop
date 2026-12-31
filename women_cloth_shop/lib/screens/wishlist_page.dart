@@ -1,44 +1,29 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../components/app_image.dart';
 import '../models/wishlist_store.dart';
 import '../models/cart_store.dart';
 import '../components/floating_cart_button.dart';
 import '../components/glass_bottom_nav_widget.dart';
 
 class WishlistPage extends StatefulWidget {
-  final List<WishlistItem> items;
-  final String currentProductId;
-
-  const WishlistPage({
-    super.key,
-    required this.items,
-    required this.currentProductId,
-  });
+  const WishlistPage({super.key});
 
   @override
   State<WishlistPage> createState() => _WishlistPageState();
 }
 
 class _WishlistPageState extends State<WishlistPage> {
-  late List<WishlistItem> _items;
+  List<WishlistItem> get _items => wishlist;
 
-  static const Color accent = Color(0xFFC5A081);
-  static const Color darkText = Color(0xFF2D2926);
-  static const Color bgLight = Color(0xFFF9F7F2);
-  static const Color softPink = Color(0xFFFFE8E0);
-  static const Color mutedPink = Color(0xFFFFD6CC);
-
-  @override
-  void initState() {
-    super.initState();
-    _items =
-        widget.items.isNotEmpty ? List.of(widget.items) : List.of(wishlist);
-  }
+  static const Color accent = AppColors.accent;
+  static const Color darkText = AppColors.text;
+  static const Color bgLight = AppColors.background;
+  static const Color softPink = AppColors.accentSoft;
+  static const Color mutedPink = AppColors.accentSoft;
 
   void _removeItem(String id) {
-    setState(() {
-      _items.removeWhere((w) => w.id == id);
-    });
     removeFromWishlistById(id);
 
     ScaffoldMessenger.of(context).showSnackBar(
@@ -46,14 +31,10 @@ class _WishlistPageState extends State<WishlistPage> {
         content: const Text('Removed from wishlist 💔'),
         backgroundColor: accent,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.medium)),
         duration: const Duration(seconds: 2),
       ),
     );
-
-    if (id == widget.currentProductId) {
-      Navigator.pop(context, false);
-    }
   }
 
   void _handleQuickAdd(WishlistItem item) {
@@ -67,14 +48,13 @@ class _WishlistPageState extends State<WishlistPage> {
     );
 
     addToCart(cartItem);
-    setState(() {});
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('${item.title} added to bag 🛍'),
         backgroundColor: accent,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.medium)),
         duration: const Duration(seconds: 2),
       ),
     );
@@ -82,6 +62,13 @@ class _WishlistPageState extends State<WishlistPage> {
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: Listenable.merge([cartChanges, wishlistChanges]),
+      builder: (context, _) => _buildPage(context),
+    );
+  }
+
+  Widget _buildPage(BuildContext context) {
     return Scaffold(
       backgroundColor: bgLight,
       appBar: AppBar(
@@ -96,8 +83,8 @@ class _WishlistPageState extends State<WishlistPage> {
             const SizedBox(width: 8),
             Text(
               'My Favorites',
-              style: GoogleFonts.comfortaa(
-                fontSize: 18,
+              style: GoogleFonts.inter(
+                fontSize: AppText.title,
                 fontWeight: FontWeight.w700,
                 color: darkText,
               ),
@@ -141,8 +128,8 @@ class _WishlistPageState extends State<WishlistPage> {
           const SizedBox(height: 24),
           Text(
             'Your wishlist is empty',
-            style: GoogleFonts.comfortaa(
-              fontSize: 18,
+            style: GoogleFonts.inter(
+              fontSize: AppText.title,
               fontWeight: FontWeight.w600,
               color: darkText,
             ),
@@ -151,9 +138,9 @@ class _WishlistPageState extends State<WishlistPage> {
           Text(
             'Tap the heart icon to save your\nfavorite items ✨',
             textAlign: TextAlign.center,
-            style: GoogleFonts.comfortaa(
-              fontSize: 13,
-              color: Colors.black45,
+            style: GoogleFonts.inter(
+              fontSize: AppText.body,
+              color: AppColors.textMuted,
               height: 1.5,
             ),
           ),
@@ -174,12 +161,12 @@ class _WishlistPageState extends State<WishlistPage> {
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
                   color: accent.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(AppRadius.large),
                 ),
                 child: Text(
                   '${_items.length} saved',
-                  style: GoogleFonts.comfortaa(
-                    fontSize: 12,
+                  style: GoogleFonts.inter(
+                    fontSize: AppText.body,
                     fontWeight: FontWeight.w600,
                     color: accent,
                   ),
@@ -200,7 +187,6 @@ class _WishlistPageState extends State<WishlistPage> {
                     );
                     addToCart(cartItem);
                   }
-                  setState(() {});
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text(
@@ -209,7 +195,7 @@ class _WishlistPageState extends State<WishlistPage> {
                       backgroundColor: accent,
                       behavior: SnackBarBehavior.floating,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(AppRadius.medium),
                       ),
                       duration: const Duration(seconds: 2),
                     ),
@@ -219,7 +205,7 @@ class _WishlistPageState extends State<WishlistPage> {
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   decoration: BoxDecoration(
                     color: accent,
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(AppRadius.large),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -229,8 +215,8 @@ class _WishlistPageState extends State<WishlistPage> {
                       const SizedBox(width: 6),
                       Text(
                         'Add All',
-                        style: GoogleFonts.comfortaa(
-                          fontSize: 12,
+                        style: GoogleFonts.inter(
+                          fontSize: AppText.body,
                           fontWeight: FontWeight.w600,
                           color: Colors.white,
                         ),
@@ -251,8 +237,10 @@ class _WishlistPageState extends State<WishlistPage> {
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: GridView.builder(
               physics: const BouncingScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 3,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: productColumns(
+                  MediaQuery.sizeOf(context).width,
+                ),
                 mainAxisSpacing: 12,
                 crossAxisSpacing: 12,
                 childAspectRatio: 0.65,
@@ -293,15 +281,15 @@ class _CompactWishlistCard extends StatelessWidget {
     required this.onQuickAdd,
   });
 
-  static const Color accent = Color(0xFFC5A081);
-  static const Color darkText = Color(0xFF2D2926);
+  static const Color accent = AppColors.accent;
+  static const Color darkText = AppColors.text;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(AppRadius.large),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.05),
@@ -319,9 +307,10 @@ class _CompactWishlistCard extends StatelessWidget {
               children: [
                 ClipRRect(
                   borderRadius:
-                      const BorderRadius.vertical(top: Radius.circular(20)),
-                  child: Image.asset(
+                      const BorderRadius.vertical(top: Radius.circular(AppRadius.large)),
+                  child: AppImage(
                     image,
+                    decodeWidth: 300,
                     width: double.infinity,
                     height: double.infinity,
                     fit: BoxFit.cover,
@@ -349,7 +338,7 @@ class _CompactWishlistCard extends StatelessWidget {
                       ),
                       child: const Icon(
                         Icons.favorite,
-                        color: Color(0xFFE07A7A),
+                        color: AppColors.error,
                         size: 16,
                       ),
                     ),
@@ -370,8 +359,8 @@ class _CompactWishlistCard extends StatelessWidget {
                   title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.comfortaa(
-                    fontSize: 13,
+                  style: GoogleFonts.inter(
+                    fontSize: AppText.body,
                     fontWeight: FontWeight.w600,
                     color: darkText,
                   ),
@@ -384,8 +373,8 @@ class _CompactWishlistCard extends StatelessWidget {
                   children: [
                     Text(
                       price,
-                      style: GoogleFonts.comfortaa(
-                        fontSize: 15,
+                      style: GoogleFonts.inter(
+                        fontSize: AppText.title,
                         fontWeight: FontWeight.bold,
                         color: accent,
                       ),
@@ -396,7 +385,7 @@ class _CompactWishlistCard extends StatelessWidget {
                         padding: const EdgeInsets.all(7),
                         decoration: BoxDecoration(
                           color: accent.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(AppRadius.small),
                         ),
                         child: const Icon(
                           Icons.shopping_bag_outlined,

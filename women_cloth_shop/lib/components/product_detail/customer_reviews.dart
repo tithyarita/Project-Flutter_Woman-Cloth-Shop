@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:women_cloth_shop/theme/app_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../models/customer_review.dart';
 
 class CustomerReviews extends StatelessWidget {
   final List<CustomerReview> reviews;
 
-  static const Color accent = Color(0xFFC5A081);
-  static const Color darkText = Color(0xFF2D2926);
+  static const Color accent = AppColors.accent;
+  static const Color darkText = AppColors.text;
 
   const CustomerReviews({super.key, required this.reviews});
 
@@ -19,8 +20,8 @@ class CustomerReviews extends StatelessWidget {
       children: [
         Text(
           'Customer Reviews',
-          style: GoogleFonts.comfortaa(
-            fontSize: 14,
+          style: GoogleFonts.inter(
+            fontSize: AppText.body,
             fontWeight: FontWeight.w700,
             color: darkText,
           ),
@@ -38,7 +39,7 @@ class CustomerReviews extends StatelessWidget {
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AppRadius.medium),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.04),
@@ -67,8 +68,8 @@ class CustomerReviews extends StatelessWidget {
                     children: [
                       Text(
                         review.customerName,
-                        style: GoogleFonts.comfortaa(
-                          fontSize: 13,
+                        style: GoogleFonts.inter(
+                          fontSize: AppText.body,
                           fontWeight: FontWeight.w700,
                           color: darkText,
                         ),
@@ -79,9 +80,9 @@ class CustomerReviews extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(
                     review.feedback,
-                    style: GoogleFonts.comfortaa(
-                      fontSize: 12,
-                      color: Colors.black54,
+                    style: GoogleFonts.inter(
+                      fontSize: AppText.body,
+                      color: AppColors.textMuted,
                       height: 1.45,
                     ),
                   ),
@@ -105,7 +106,7 @@ class CustomerReviews extends StatelessWidget {
                   ? Icons.star_half
                   : Icons.star_border,
           size: 14,
-          color: const Color(0xFFFFB800),
+          color: AppColors.star,
         );
       }),
     );
